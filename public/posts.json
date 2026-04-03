@@ -1,5 +1,69 @@
 [
   {
+    "id": 68,
+    "titulo": "📅 Dia 04 de 30 - Desafio de Dados: Versão SQL",
+    "descricao": "✨ Operadores Lógicos: Refinando a Busca",
+    "categorias": [
+      "Desafios",
+      "Engenharia de Dados",
+      "SQL"
+    ],
+    "data": "2026-03-15T00:00:00.000Z",
+    "link": "posts/sql-dia04.html",
+    "desafio": "SQL",
+    "dia": 4,
+    "thumbnail": "assets/images/desafios/sql/dia04sql.jpeg",
+    "destaque": false
+  },
+  {
+    "id": 67,
+    "titulo": "📅 Dia 03 de 30 - Desafio de Dados: Versão SQL",
+    "descricao": "✨ ORDER BY & LIMIT: Organizando os Resultados",
+    "categorias": [
+      "Desafios",
+      "Engenharia de Dados",
+      "SQL"
+    ],
+    "data": "2026-03-14T00:00:00.000Z",
+    "link": "posts/sql-dia03.html",
+    "desafio": "SQL",
+    "dia": 3,
+    "thumbnail": "assets/images/desafios/sql/dia03sql.jpeg",
+    "destaque": false
+  },
+  {
+    "id": 66,
+    "titulo": "📅 Dia 02 de 30 - Desafio de Dados: Versão SQL",
+    "descricao": "✨ WHERE: Trazendo Apenas o Necessário",
+    "categorias": [
+      "Desafios",
+      "Engenharia de Dados",
+      "SQL"
+    ],
+    "data": "2026-03-13T00:00:00.000Z",
+    "link": "posts/sql-dia02.html",
+    "desafio": "SQL",
+    "dia": 2,
+    "thumbnail": "assets/images/desafios/sql/dia02sql.jpeg",
+    "destaque": false
+  },
+  {
+    "id": 65,
+    "titulo": "📅 Dia 01 de 30 - Desafio de Dados: Versão SQL",
+    "descricao": "✨ SELECT e FROM: O Ponto de Partida",
+    "categorias": [
+      "Desafios",
+      "Engenharia de Dados",
+      "SQL"
+    ],
+    "data": "2026-03-12T00:00:00.000Z",
+    "link": "posts/sql-dia01.html",
+    "desafio": "SQL",
+    "dia": 1,
+    "thumbnail": "assets/images/desafios/sql/dia01sql.jpeg",
+    "destaque": false
+  },
+  {
     "id": 64,
     "titulo": "#🚀 Como criei meu primeiro pipeline de dados",
     "descricao": "Aprendendo passo a passo na prática",
