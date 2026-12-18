@@ -1,6 +1,6 @@
 [
   {
-    "id": 68,
+    "id": "sql-dia04",
     "titulo": "📅 Dia 04 de 30 - Desafio de Dados: Versão SQL",
     "descricao": "✨ Operadores Lógicos: Refinando a Busca",
     "categorias": [
@@ -8,15 +8,16 @@
       "Engenharia de Dados",
       "SQL"
     ],
-    "data": "2026-03-15T00:00:00.000Z",
+    "data": "2026-03-15T12:00:00.000Z",
     "link": "posts/sql-dia04.html",
     "desafio": "SQL",
     "dia": 4,
     "thumbnail": "assets/images/desafios/sql/dia04sql.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 67,
+    "id": "sql-dia03",
     "titulo": "📅 Dia 03 de 30 - Desafio de Dados: Versão SQL",
     "descricao": "✨ ORDER BY & LIMIT: Organizando os Resultados",
     "categorias": [
@@ -24,15 +25,16 @@
       "Engenharia de Dados",
       "SQL"
     ],
-    "data": "2026-03-14T00:00:00.000Z",
+    "data": "2026-03-14T12:00:00.000Z",
     "link": "posts/sql-dia03.html",
     "desafio": "SQL",
     "dia": 3,
     "thumbnail": "assets/images/desafios/sql/dia03sql.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 66,
+    "id": "sql-dia02",
     "titulo": "📅 Dia 02 de 30 - Desafio de Dados: Versão SQL",
     "descricao": "✨ WHERE: Trazendo Apenas o Necessário",
     "categorias": [
@@ -40,15 +42,16 @@
       "Engenharia de Dados",
       "SQL"
     ],
-    "data": "2026-03-13T00:00:00.000Z",
+    "data": "2026-03-13T12:00:00.000Z",
     "link": "posts/sql-dia02.html",
     "desafio": "SQL",
     "dia": 2,
     "thumbnail": "assets/images/desafios/sql/dia02sql.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 65,
+    "id": "sql-dia01",
     "titulo": "📅 Dia 01 de 30 - Desafio de Dados: Versão SQL",
     "descricao": "✨ SELECT e FROM: O Ponto de Partida",
     "categorias": [
@@ -56,29 +59,16 @@
       "Engenharia de Dados",
       "SQL"
     ],
-    "data": "2026-03-12T00:00:00.000Z",
+    "data": "2026-03-12T12:00:00.000Z",
     "link": "posts/sql-dia01.html",
     "desafio": "SQL",
     "dia": 1,
     "thumbnail": "assets/images/desafios/sql/dia01sql.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 64,
-    "titulo": "#🚀 Como criei meu primeiro pipeline de dados",
-    "descricao": "Aprendendo passo a passo na prática",
-    "categorias": [
-      "Aprendizado"
-    ],
-    "data": "2025-08-15T00:00:00.000Z",
-    "link": "posts/pipeline-primeiro.html",
-    "desafio": null,
-    "dia": null,
-    "thumbnail": "assets/images/post3.jpg",
-    "destaque": false
-  },
-  {
-    "id": 63,
+    "id": "guia-certificacao-databricks",
     "titulo": "🏆 Como passei na certificação Databricks: Guia Completo",
     "descricao": "Recentemente, compartilhei com vocês que fui aprovada no exame da Databricks, e a pergunta que mais recebi foi: \"O que você estudou para passar?\". Para ajudar quem está nessa jornada, liberei o mapa da mina!",
     "categorias": [
@@ -87,29 +77,16 @@
       "Databricks",
       "Estudo"
     ],
-    "data": "2026-01-22T00:00:00.000Z",
+    "data": "2026-01-22T12:00:00.000Z",
     "link": "posts/guia-certificacao-databricks.html",
     "desafio": null,
     "dia": null,
     "thumbnail": "assets/images/certificacaodatabricks.jpeg",
-    "destaque": true
+    "destaque": true,
+    "minutos": 1
   },
   {
-    "id": 62,
-    "titulo": "☕ Do Front-end para a Engenharia de Dados",
-    "descricao": "Minha transição de carreira",
-    "categorias": [
-      "Lifestyle"
-    ],
-    "data": "2025-08-25T00:00:00.000Z",
-    "link": "posts/frontend-para-dados.html",
-    "desafio": null,
-    "dia": null,
-    "thumbnail": "assets/images/post3.jpg",
-    "destaque": false
-  },
-  {
-    "id": 61,
+    "id": "databricks-dia30",
     "titulo": "📅 Dia 30 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Conclusão: 30 Dias de Imersão no Lakehouse",
     "categorias": [
@@ -119,15 +96,16 @@
       "Conclusão",
       "Lakehouse"
     ],
-    "data": "2025-12-06T00:00:00.000Z",
+    "data": "2025-12-06T12:00:00.000Z",
     "link": "posts/databricks-dia30.html",
     "desafio": "Databricks",
     "dia": 30,
     "thumbnail": "assets/images/desafios/databricks/dia30databricks.jpeg",
-    "destaque": true
+    "destaque": true,
+    "minutos": 1
   },
   {
-    "id": 60,
+    "id": "databricks-dia29",
     "titulo": "📅 Dia 29 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Revisão Focada III: Otimização e Controle do Delta Lake",
     "categorias": [
@@ -137,15 +115,16 @@
       "Delta Lake",
       "Revisão"
     ],
-    "data": "2025-12-05T00:00:00.000Z",
+    "data": "2025-12-05T12:00:00.000Z",
     "link": "posts/databricks-dia29.html",
     "desafio": "Databricks",
     "dia": 29,
     "thumbnail": "assets/images/desafios/databricks/dia29databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 59,
+    "id": "databricks-dia28",
     "titulo": "📅 Dia 28 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Revisão Focada II: DLT e Produção",
     "categorias": [
@@ -155,15 +134,16 @@
       "DLT",
       "Revisão"
     ],
-    "data": "2025-12-04T00:00:00.000Z",
+    "data": "2025-12-04T12:00:00.000Z",
     "link": "posts/databricks-dia28.html",
     "desafio": "Databricks",
     "dia": 28,
     "thumbnail": "assets/images/desafios/databricks/dia28databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 58,
+    "id": "databricks-dia27",
     "titulo": "📅 Dia 27 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Revisão Focada I: Ingestão e PySpark",
     "categorias": [
@@ -173,15 +153,16 @@
       "PySpark",
       "Revisão"
     ],
-    "data": "2025-12-03T00:00:00.000Z",
+    "data": "2025-12-03T12:00:00.000Z",
     "link": "posts/databricks-dia27.html",
     "desafio": "Databricks",
     "dia": 27,
     "thumbnail": "assets/images/desafios/databricks/dia27databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 57,
+    "id": "databricks-dia26",
     "titulo": "📅 Dia 26 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Cluster Best Practices: Otimização de Custo e Performance",
     "categorias": [
@@ -191,15 +172,16 @@
       "Otimização",
       "Cloud"
     ],
-    "data": "2025-12-02T00:00:00.000Z",
+    "data": "2025-12-02T12:00:00.000Z",
     "link": "posts/databricks-dia26.html",
     "desafio": "Databricks",
     "dia": 26,
     "thumbnail": "assets/images/desafios/databricks/dia26databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 56,
+    "id": "databricks-dia25",
     "titulo": "📅 Dia 25 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Compartilhamento de Dados com Delta Sharing e Federation",
     "categorias": [
@@ -209,15 +191,16 @@
       "Governança",
       "Sharing"
     ],
-    "data": "2025-12-01T00:00:00.000Z",
+    "data": "2025-12-01T12:00:00.000Z",
     "link": "posts/databricks-dia25.html",
     "desafio": "Databricks",
     "dia": 25,
     "thumbnail": "assets/images/desafios/databricks/dia25databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 55,
+    "id": "databricks-dia24",
     "titulo": "📅 Dia 24 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Unity Catalog: O Centro de Governança do Lakehouse",
     "categorias": [
@@ -227,15 +210,16 @@
       "Governança",
       "Unity Catalog"
     ],
-    "data": "2025-11-30T00:00:00.000Z",
+    "data": "2025-11-30T12:00:00.000Z",
     "link": "posts/databricks-dia24.html",
     "desafio": "Databricks",
     "dia": 24,
     "thumbnail": "assets/images/desafios/databricks/dia24databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 54,
+    "id": "databricks-dia23",
     "titulo": "📅 Dia 23 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Gerenciamento de Acesso: Privilégios no Nível do Objeto",
     "categorias": [
@@ -245,15 +229,16 @@
       "Segurança",
       "Governança"
     ],
-    "data": "2025-11-29T00:00:00.000Z",
+    "data": "2025-11-29T12:00:00.000Z",
     "link": "posts/databricks-dia23.html",
     "desafio": "Databricks",
     "dia": 23,
     "thumbnail": "assets/images/desafios/databricks/dia23databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 53,
+    "id": "databricks-dia22",
     "titulo": "📅 Dia 22 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Databricks SQL: Análise de Alta Performance",
     "categorias": [
@@ -263,15 +248,16 @@
       "SQL",
       "BI"
     ],
-    "data": "2025-11-28T00:00:00.000Z",
+    "data": "2025-11-28T12:00:00.000Z",
     "link": "posts/databricks-dia22.html",
     "desafio": "Databricks",
     "dia": 22,
     "thumbnail": "assets/images/desafios/databricks/dia22databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 52,
+    "id": "databricks-dia21",
     "titulo": "📅 Dia 21 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Deploying Jobs com Databricks Asset Bundles (DAB)",
     "categorias": [
@@ -281,15 +267,16 @@
       "CI/CD",
       "IaC"
     ],
-    "data": "2025-11-27T00:00:00.000Z",
+    "data": "2025-11-27T12:00:00.000Z",
     "link": "posts/databricks-dia21.html",
     "desafio": "Databricks",
     "dia": 21,
     "thumbnail": "assets/images/desafios/databricks/dia21databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 51,
+    "id": "databricks-dia20",
     "titulo": "📅 Dia 20 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Lakeflow Jobs: Agendamento e Orquestração",
     "categorias": [
@@ -298,15 +285,16 @@
       "Databricks",
       "Orquestração"
     ],
-    "data": "2025-11-26T00:00:00.000Z",
+    "data": "2025-11-26T12:00:00.000Z",
     "link": "posts/databricks-dia20.html",
     "desafio": "Databricks",
     "dia": 20,
     "thumbnail": "assets/images/desafios/databricks/dia20databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 50,
+    "id": "databricks-dia19",
     "titulo": "📅 Dia 19 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Processando CDC com Facilidade no DLT",
     "categorias": [
@@ -316,15 +304,16 @@
       "CDC",
       "DLT"
     ],
-    "data": "2025-11-25T00:00:00.000Z",
+    "data": "2025-11-25T12:00:00.000Z",
     "link": "posts/databricks-dia19.html",
     "desafio": "Databricks",
     "dia": 19,
     "thumbnail": "assets/images/desafios/databricks/dia19databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 49,
+    "id": "databricks-dia18",
     "titulo": "📅 Dia 18 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ DLT: Pipelines Declarativos e Simplificados",
     "categorias": [
@@ -333,15 +322,16 @@
       "Databricks",
       "DLT"
     ],
-    "data": "2025-11-24T00:00:00.000Z",
+    "data": "2025-11-24T12:00:00.000Z",
     "link": "posts/databricks-dia18.html",
     "desafio": "Databricks",
     "dia": 18,
     "thumbnail": "assets/images/desafios/databricks/dia18databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 48,
+    "id": "databricks-dia17",
     "titulo": "📅 Dia 17 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Arquitetura Multi-Hop: Organizando o Lakehouse",
     "categorias": [
@@ -350,15 +340,16 @@
       "Databricks",
       "Arquitetura"
     ],
-    "data": "2025-11-23T00:00:00.000Z",
+    "data": "2025-11-23T12:00:00.000Z",
     "link": "posts/databricks-dia17.html",
     "desafio": "Databricks",
     "dia": 17,
     "thumbnail": "assets/images/desafios/databricks/dia17databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 47,
+    "id": "databricks-dia16",
     "titulo": "📅 Dia 16 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Configurações do Auto Loader e o Rescue Data",
     "categorias": [
@@ -367,15 +358,16 @@
       "Databricks",
       "Auto Loader"
     ],
-    "data": "2025-11-22T00:00:00.000Z",
+    "data": "2025-11-22T12:00:00.000Z",
     "link": "posts/databricks-dia16.html",
     "desafio": "Databricks",
     "dia": 16,
     "thumbnail": "assets/images/desafios/databricks/dia16databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 46,
+    "id": "databricks-dia15",
     "titulo": "📅 Dia 15 de 30 Desafio de dados Versão Databricks",
     "descricao": "✨ Ingestão Incremental com Auto Loader",
     "categorias": [
@@ -384,15 +376,16 @@
       "Databricks",
       "Streaming"
     ],
-    "data": "2025-11-21T00:00:00.000Z",
+    "data": "2025-11-21T12:00:00.000Z",
     "link": "posts/databricks-dia15.html",
     "desafio": "Databricks",
     "dia": 15,
     "thumbnail": "assets/images/desafios/databricks/dia15databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 45,
+    "id": "databricks-dia14",
     "titulo": "📅 Dia 14 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Fundamentos de Streaming: Processamento em Tempo Real",
     "categorias": [
@@ -401,15 +394,16 @@
       "Databricks",
       "Streaming"
     ],
-    "data": "2025-11-20T00:00:00.000Z",
+    "data": "2025-11-20T12:00:00.000Z",
     "link": "posts/databricks-dia14.html",
     "desafio": "Databricks",
     "dia": 14,
     "thumbnail": "assets/images/desafios/databricks/dia14databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 44,
+    "id": "databricks-dia13",
     "titulo": "📅 Dia 13 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Extensibilidade e Flexibilidade: UDFs e Higher Order Functions",
     "categorias": [
@@ -418,15 +412,16 @@
       "Databricks",
       "Spark SQL"
     ],
-    "data": "2025-11-19T00:00:00.000Z",
+    "data": "2025-11-19T12:00:00.000Z",
     "link": "posts/databricks-dia13.html",
     "desafio": "Databricks",
     "dia": 13,
     "thumbnail": "assets/images/desafios/databricks/dia13databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 43,
+    "id": "databricks-dia12",
     "titulo": "📅 Dia 12 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Transformações Avançadas: Manipulando Complexidade",
     "categorias": [
@@ -435,15 +430,16 @@
       "Databricks",
       "PySpark"
     ],
-    "data": "2025-11-18T00:00:00.000Z",
+    "data": "2025-11-18T12:00:00.000Z",
     "link": "posts/databricks-dia12.html",
     "desafio": "Databricks",
     "dia": 12,
     "thumbnail": "assets/images/desafios/databricks/dia12databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 42,
+    "id": "databricks-dia11",
     "titulo": "📅 Dia 11 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Otimizando a Escrita: O Poder do MERGE INTO",
     "categorias": [
@@ -452,15 +448,16 @@
       "Databricks",
       "SQL"
     ],
-    "data": "2025-11-17T00:00:00.000Z",
+    "data": "2025-11-17T12:00:00.000Z",
     "link": "posts/databricks-dia11.html",
     "desafio": "Databricks",
     "dia": 11,
     "thumbnail": "assets/images/desafios/databricks/dia11databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 41,
+    "id": "databricks-dia10",
     "titulo": "📅 Dia 10 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Consultando Arquivos na Fonte: Data Lake Querying",
     "categorias": [
@@ -469,15 +466,16 @@
       "Databricks",
       "SQL"
     ],
-    "data": "2025-11-16T00:00:00.000Z",
+    "data": "2025-11-16T12:00:00.000Z",
     "link": "posts/databricks-dia10.html",
     "desafio": "Databricks",
     "dia": 10,
     "thumbnail": "assets/images/desafios/databricks/dia10databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 40,
+    "id": "databricks-dia09",
     "titulo": "📅 Dia 9 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Configurando Delta Tables e a Força das Views",
     "categorias": [
@@ -486,15 +484,16 @@
       "Databricks",
       "SQL"
     ],
-    "data": "2025-11-15T00:00:00.000Z",
+    "data": "2025-11-15T12:00:00.000Z",
     "link": "posts/databricks-dia09.html",
     "desafio": "Databricks",
     "dia": 9,
     "thumbnail": "assets/images/desafios/databricks/dia09databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 39,
+    "id": "databricks-dia08",
     "titulo": "📅 Dia 8 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Entidades Relacionais: Onde Dados e Catálogo se Encontram",
     "categorias": [
@@ -503,15 +502,16 @@
       "Databricks",
       "Unity Catalog"
     ],
-    "data": "2025-11-14T00:00:00.000Z",
+    "data": "2025-11-14T12:00:00.000Z",
     "link": "posts/databricks-dia08.html",
     "desafio": "Databricks",
     "dia": 8,
     "thumbnail": "assets/images/desafios/databricks/dia08databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 38,
+    "id": "databricks-dia07",
     "titulo": "📅 Dia 7 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Otimizando a Leitura: Optimize e ZORDER",
     "categorias": [
@@ -520,15 +520,16 @@
       "Databricks",
       "Performance"
     ],
-    "data": "2025-11-13T00:00:00.000Z",
+    "data": "2025-11-13T12:00:00.000Z",
     "link": "posts/databricks-dia07.html",
     "desafio": "Databricks",
     "dia": 7,
     "thumbnail": "assets/images/desafios/databricks/dia07databricks.jpeg",
-    "destaque": true
+    "destaque": true,
+    "minutos": 1
   },
   {
-    "id": 37,
+    "id": "databricks-dia06",
     "titulo": "📅 Dia 6 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Recursos Avançados: Governança do Esquema",
     "categorias": [
@@ -537,15 +538,16 @@
       "Databricks",
       "Governança"
     ],
-    "data": "2025-11-12T00:00:00.000Z",
+    "data": "2025-11-12T12:00:00.000Z",
     "link": "posts/databricks-dia06.html",
     "desafio": "Databricks",
     "dia": 6,
     "thumbnail": "assets/images/desafios/databricks/dia06databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 36,
+    "id": "databricks-dia05",
     "titulo": "📅 Dia 5 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Mão na Massa com Delta Tables: Versionamento",
     "categorias": [
@@ -554,15 +556,16 @@
       "Databricks",
       "Delta Lake"
     ],
-    "data": "2025-11-11T00:00:00.000Z",
+    "data": "2025-11-11T12:00:00.000Z",
     "link": "posts/databricks-dia05.html",
     "desafio": "Databricks",
     "dia": 5,
     "thumbnail": "assets/images/desafios/databricks/dia05databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 35,
+    "id": "databricks-dia04",
     "titulo": "📅 Dia 4 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Delta Lake: O Foco na Confiabilidade (ACID)",
     "categorias": [
@@ -571,15 +574,16 @@
       "Databricks",
       "Delta Lake"
     ],
-    "data": "2025-11-10T00:00:00.000Z",
+    "data": "2025-11-10T12:00:00.000Z",
     "link": "posts/databricks-dia04.html",
     "desafio": "Databricks",
     "dia": 4,
     "thumbnail": "assets/images/desafios/databricks/dia04databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 34,
+    "id": "databricks-dia03",
     "titulo": "📅 Dia 3 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Clusters e Computação: O Motor do Databricks",
     "categorias": [
@@ -588,15 +592,16 @@
       "Databricks",
       "Cloud"
     ],
-    "data": "2025-11-09T00:00:00.000Z",
+    "data": "2025-11-09T12:00:00.000Z",
     "link": "posts/databricks-dia03.html",
     "desafio": "Databricks",
     "dia": 3,
     "thumbnail": "assets/images/desafios/databricks/dia03databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 33,
+    "id": "databricks-dia02",
     "titulo": "📅 Dia 2 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Plataforma Databricks: Navegando no Workspace e Notebooks",
     "categorias": [
@@ -604,15 +609,16 @@
       "Engenharia de Dados",
       "Databricks"
     ],
-    "data": "2025-11-08T00:00:00.000Z",
+    "data": "2025-11-08T12:00:00.000Z",
     "link": "posts/databricks-dia02.html",
     "desafio": "Databricks",
     "dia": 2,
     "thumbnail": "assets/images/desafios/databricks/dia02databricks.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 32,
+    "id": "databricks-dia01",
     "titulo": "📅 Dia 1 de 30 - Desafio de Dados: Versão Databricks",
     "descricao": "✨ Lakehouse Architecture: O Futuro da Engenharia de Dados",
     "categorias": [
@@ -621,29 +627,16 @@
       "Databricks",
       "Lakehouse"
     ],
-    "data": "2025-11-07T00:00:00.000Z",
+    "data": "2025-11-07T12:00:00.000Z",
     "link": "posts/databricks-dia01.html",
     "desafio": "Databricks",
     "dia": 1,
     "thumbnail": "assets/images/desafios/databricks/dia01databricks.jpeg",
-    "destaque": true
+    "destaque": true,
+    "minutos": 1
   },
   {
-    "id": 31,
-    "titulo": "🔍 Entendendo o Apache Airflow",
-    "descricao": "Primeiros passos com orquestração de workflows",
-    "categorias": [
-      "Aprendizado"
-    ],
-    "data": "2025-08-20T00:00:00.000Z",
-    "link": "posts/airflow-entendendo.html",
-    "desafio": null,
-    "dia": null,
-    "thumbnail": "assets/images/airflow-banner.jpg",
-    "destaque": true
-  },
-  {
-    "id": 30,
+    "id": "airflow-dia30",
     "titulo": "🎯 Dia 30 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "Jornada concluída (e só começou!) 🚀🎉",
     "categorias": [
@@ -652,15 +645,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-22T00:00:00.000Z",
+    "data": "2025-09-22T12:00:00.000Z",
     "link": "posts/airflow-dia30.html",
     "desafio": "Airflow",
     "dia": 30,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia30.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 29,
+    "id": "airflow-dia29",
     "titulo": "🎯 Dia 29 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🌸 Revisão prática: Branching e ShortCircuitOperator (Controle Condicional) 🚦",
     "categorias": [
@@ -669,15 +663,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-20T00:00:00.000Z",
+    "data": "2025-09-20T12:00:00.000Z",
     "link": "posts/airflow-dia29.html",
     "desafio": "Airflow",
     "dia": 29,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia29.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 28,
+    "id": "airflow-dia28",
     "titulo": "🎯 Dia 28 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🌸 Revisão prática: XComs e comunicação fluida entre tasks 🗣️",
     "categorias": [
@@ -686,15 +681,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-19T00:00:00.000Z",
+    "data": "2025-09-19T12:00:00.000Z",
     "link": "posts/airflow-dia28.html",
     "desafio": "Airflow",
     "dia": 28,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia28.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 27,
+    "id": "airflow-dia27",
     "titulo": "🎯 Dia 27 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🎯 Revisão prática: Consolidando DAGs com Decorators (`@dag` e `@task`)",
     "categorias": [
@@ -703,15 +699,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-18T00:00:00.000Z",
+    "data": "2025-09-18T12:00:00.000Z",
     "link": "posts/airflow-dia27.html",
     "desafio": "Airflow",
     "dia": 27,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia27.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 26,
+    "id": "airflow-dia26",
     "titulo": "🎯 Dia 26 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "✨ Explorando Providers: O Segredo da Integração e Escalabilidade 📦",
     "categorias": [
@@ -720,15 +717,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-17T00:00:00.000Z",
+    "data": "2025-09-17T12:00:00.000Z",
     "link": "posts/airflow-dia26.html",
     "desafio": "Airflow",
     "dia": 26,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia26.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 25,
+    "id": "airflow-dia25",
     "titulo": "🎯 Dia 25 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "📚 Trabalhando com Assets e Datasets no Airflow (v2.7+) 🔗",
     "categorias": [
@@ -737,15 +735,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-16T00:00:00.000Z",
+    "data": "2025-09-16T12:00:00.000Z",
     "link": "posts/airflow-dia25.html",
     "desafio": "Airflow",
     "dia": 25,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia25.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 24,
+    "id": "airflow-dia24",
     "titulo": "🎯 Dia 24 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "📚 Criando versões da DAG com `.build()` (Abordagem Modular)",
     "categorias": [
@@ -754,15 +753,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-15T00:00:00.000Z",
+    "data": "2025-09-15T12:00:00.000Z",
     "link": "posts/airflow-dia24.html",
     "desafio": "Airflow",
     "dia": 24,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia24.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 23,
+    "id": "airflow-dia23",
     "titulo": "🎯 Dia 23 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "📅 Callbacks no Airflow: controle total da DAG",
     "categorias": [
@@ -771,15 +771,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-14T00:00:00.000Z",
+    "data": "2025-09-14T12:00:00.000Z",
     "link": "posts/airflow-dia23.html",
     "desafio": "Airflow",
     "dia": 23,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia23.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 22,
+    "id": "airflow-dia22",
     "titulo": "🎯 Dia 22 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "📈 Monitoramento e Observabilidade com Logs e Métricas 📊",
     "categorias": [
@@ -788,15 +789,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-13T00:00:00.000Z",
+    "data": "2025-09-13T12:00:00.000Z",
     "link": "posts/airflow-dia22.html",
     "desafio": "Airflow",
     "dia": 22,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia22.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 21,
+    "id": "airflow-dia21",
     "titulo": "🎯 Dia 21 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🚨 Alertas por E-mail e Webhook com Callbacks! 📬🔗",
     "categorias": [
@@ -805,15 +807,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-12T00:00:00.000Z",
+    "data": "2025-09-12T12:00:00.000Z",
     "link": "posts/airflow-dia21.html",
     "desafio": "Airflow",
     "dia": 21,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia21.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 20,
+    "id": "airflow-dia20",
     "titulo": "🎯 Dia 20 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🧹 Limpando DAGs antigas: manutenção e boas práticas 🧼📁",
     "categorias": [
@@ -822,15 +825,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-11T00:00:00.000Z",
+    "data": "2025-09-11T12:00:00.000Z",
     "link": "posts/airflow-dia20.html",
     "desafio": "Airflow",
     "dia": 20,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia20.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 19,
+    "id": "airflow-dia19",
     "titulo": "🎯 Dia 19 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "⏰ Sensor de Tempo: TimeSensor e TimeDeltaSensor 🕒",
     "categorias": [
@@ -839,15 +843,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-10T00:00:00.000Z",
+    "data": "2025-09-10T12:00:00.000Z",
     "link": "posts/airflow-dia19.html",
     "desafio": "Airflow",
     "dia": 19,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia19.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 18,
+    "id": "airflow-dia18",
     "titulo": "🎯 Dia 18 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🔐 Conexões com Bancos, APIs e Servidores via Airflow Connections 🔗",
     "categorias": [
@@ -856,15 +861,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-09T00:00:00.000Z",
+    "data": "2025-09-09T12:00:00.000Z",
     "link": "posts/airflow-dia18.html",
     "desafio": "Airflow",
     "dia": 18,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia18.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 17,
+    "id": "airflow-dia17",
     "titulo": "🎯 Dia 17 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🔄 Dependência entre DAGs com ExternalTaskSensor 🪢",
     "categorias": [
@@ -873,15 +879,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-08T00:00:00.000Z",
+    "data": "2025-09-08T12:00:00.000Z",
     "link": "posts/airflow-dia17.html",
     "desafio": "Airflow",
     "dia": 17,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia17.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 2
   },
   {
-    "id": 16,
+    "id": "airflow-dia16",
     "titulo": "🎯 Dia 16 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "📡 Detectando Arquivos com FileSensor! 🗃️🕵️‍♀️",
     "categorias": [
@@ -890,15 +897,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-07T00:00:00.000Z",
+    "data": "2025-09-07T12:00:00.000Z",
     "link": "posts/airflow-dia16.html",
     "desafio": "Airflow",
     "dia": 16,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia16.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 15,
+    "id": "airflow-dia15",
     "titulo": "🎯 Dia 15 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🔄 Integração com Scripts Externos (PowerShell e Shell) 💻🛠️",
     "categorias": [
@@ -907,15 +915,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-06T00:00:00.000Z",
+    "data": "2025-09-06T12:00:00.000Z",
     "link": "posts/airflow-dia15.html",
     "desafio": "Airflow",
     "dia": 15,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia15.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 14,
+    "id": "airflow-dia14",
     "titulo": "🎯 Dia 14 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🗂️ Refatoração Modular: Separando as Funções em `utils/`! 🧱📦",
     "categorias": [
@@ -924,15 +933,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-05T00:00:00.000Z",
+    "data": "2025-09-05T12:00:00.000Z",
     "link": "posts/airflow-dia14.html",
     "desafio": "Airflow",
     "dia": 14,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia14.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 13,
+    "id": "airflow-dia13",
     "titulo": "🎯 Dia 13 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "⚙️ Airflow Variables e Parametrização de DAGs! 🧬💡",
     "categorias": [
@@ -941,15 +951,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-04T00:00:00.000Z",
+    "data": "2025-09-04T12:00:00.000Z",
     "link": "posts/airflow-dia13.html",
     "desafio": "Airflow",
     "dia": 13,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia13.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 12,
+    "id": "airflow-dia12",
     "titulo": "🎯 Dia 12 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🧪 Testando DAGs com `airflow tasks test` e `airflow dags test` 🛠️🔁",
     "categorias": [
@@ -958,15 +969,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-03T00:00:00.000Z",
+    "data": "2025-09-03T12:00:00.000Z",
     "link": "posts/airflow-dia12.html",
     "desafio": "Airflow",
     "dia": 12,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia12.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 11,
+    "id": "airflow-dia11",
     "titulo": "🎯 Dia 11 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🔍 Navegando pelos Logs do Airflow com Eficiência! 📜🔎",
     "categorias": [
@@ -975,15 +987,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-02T00:00:00.000Z",
+    "data": "2025-09-02T12:00:00.000Z",
     "link": "posts/airflow-dia11.html",
     "desafio": "Airflow",
     "dia": 11,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia11.jpeg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 10,
+    "id": "airflow-dia10",
     "titulo": "🎯 Dia 10 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🧠 Trigger Rules: Controlando a Execução com Regras",
     "categorias": [
@@ -992,113 +1005,136 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-09-01T00:00:00.000Z",
+    "data": "2025-09-01T12:00:00.000Z",
     "link": "posts/airflow-dia10.html",
     "desafio": "Airflow",
     "dia": 10,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia10.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 9,
+    "id": "airflow-dia09",
     "titulo": "🎯 Dia 09 de 30 – Desafio de Dados – Versão Airflow",
     "descricao": "📦 Trocando Dados com XCom: Como Funciona na Prática",
     "categorias": [
       "Aprendizado"
     ],
-    "data": "2025-08-31T00:00:00.000Z",
+    "data": "2025-08-31T12:00:00.000Z",
     "link": "posts/airflow-dia09.html",
     "desafio": "Airflow",
     "dia": 9,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia9.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 8,
+    "id": "airflow-dia08",
     "titulo": "🎯 Dia 08 de 30 – Desafio de Dados – Versão Airflow",
     "descricao": "🔁 Controlando o Fluxo com ShortCircuitOperator",
     "categorias": [
       "Aprendizado"
     ],
-    "data": "2025-08-30T00:00:00.000Z",
+    "data": "2025-08-30T12:00:00.000Z",
     "link": "posts/airflow-dia08.html",
     "desafio": "Airflow",
     "dia": 8,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia8.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 7,
+    "id": "airflow-dia07",
     "titulo": "🎯 Dia 07 de 30 – Desafio de Dados – Versão Airflow",
     "descricao": "🧩 Organizando as Tarefas com TaskGroup!",
     "categorias": [
       "Aprendizado"
     ],
-    "data": "2025-08-29T00:00:00.000Z",
+    "data": "2025-08-29T12:00:00.000Z",
     "link": "posts/airflow-dia07.html",
     "desafio": "Airflow",
     "dia": 7,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia7.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 6,
+    "id": "airflow-dia06",
     "titulo": "🎯 Dia 06 de 30 – Desafio de Dados – Versão Airflow",
     "descricao": "🔄 Refatorando DAGs com Decorators – De Clássico ao Moderno! 🧹✨",
     "categorias": [
       "Aprendizado"
     ],
-    "data": "2025-08-28T00:00:00.000Z",
+    "data": "2025-08-28T12:00:00.000Z",
     "link": "posts/airflow-dia06.html",
     "desafio": "Airflow",
     "dia": 6,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia6.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 5,
+    "id": "airflow-dia05",
     "titulo": "🎯 Dia 05 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🌿 Caminhos diferentes para cenários diferentes com BranchPythonOperator! 🌱🔀",
     "categorias": [
       "Aprendizado"
     ],
-    "data": "2025-08-27T00:00:00.000Z",
+    "data": "2025-08-27T12:00:00.000Z",
     "link": "posts/airflow-dia05.html",
     "desafio": "Airflow",
     "dia": 5,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia5.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 4,
+    "id": "airflow-dia04",
     "titulo": "🎯 Dia 04 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🌬️ Explorando uma nova forma de criar DAGs com Decorators! ✨🐍",
     "categorias": [
       "Aprendizado"
     ],
-    "data": "2025-08-26T00:00:00.000Z",
+    "data": "2025-08-26T12:00:00.000Z",
     "link": "posts/airflow-dia04.html",
     "desafio": "Airflow",
     "dia": 4,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia4.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 3,
+    "id": "airflow-dia03",
     "titulo": "🎯 Dia 03 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "⚙️ Por dentro da arquitetura e componentes do Airflow 🧩🚦",
     "categorias": [
       "Aprendizado"
     ],
-    "data": "2025-08-25T00:00:00.000Z",
+    "data": "2025-08-25T12:00:00.000Z",
     "link": "posts/airflow-dia03.html",
     "desafio": "Airflow",
     "dia": 3,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia3.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 2,
+    "id": "frontend-para-dados",
+    "titulo": "☕ Do Front-end para a Engenharia de Dados",
+    "descricao": "Minha transição de carreira",
+    "categorias": [
+      "Lifestyle"
+    ],
+    "data": "2025-08-25T12:00:00.000Z",
+    "link": "posts/frontend-para-dados.html",
+    "desafio": null,
+    "dia": null,
+    "thumbnail": "assets/images/post3.jpg",
+    "destaque": false,
+    "minutos": 1
+  },
+  {
+    "id": "airflow-dia02",
     "titulo": "🎯 Dia 02 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🌬️ Fundamentos: Por que Airflow e o que ele realmente é? 🔍⚙️",
     "categorias": [
@@ -1107,15 +1143,16 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-08-24T00:00:00.000Z",
+    "data": "2025-08-24T12:00:00.000Z",
     "link": "posts/airflow-dia02.html",
     "desafio": "Airflow",
     "dia": 2,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia2.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
   },
   {
-    "id": 1,
+    "id": "airflow-dia01",
     "titulo": "🎯 Dia 01 de 30 - Desafio de Dados – Versão Airflow",
     "descricao": "🌬️ Preparando o Terreno com Docker e Compose! 🐳📦",
     "categorias": [
@@ -1124,11 +1161,42 @@
       "Airflow",
       "Aprendizado"
     ],
-    "data": "2025-08-23T00:00:00.000Z",
+    "data": "2025-08-23T12:00:00.000Z",
     "link": "posts/airflow-dia01.html",
     "desafio": "Airflow",
     "dia": 1,
     "thumbnail": "assets/images/desafios/airflow/airflow-dia1.jpg",
-    "destaque": false
+    "destaque": false,
+    "minutos": 1
+  },
+  {
+    "id": "airflow-entendendo",
+    "titulo": "🔍 Entendendo o Apache Airflow",
+    "descricao": "Primeiros passos com orquestração de workflows",
+    "categorias": [
+      "Aprendizado"
+    ],
+    "data": "2025-08-20T12:00:00.000Z",
+    "link": "posts/airflow-entendendo.html",
+    "desafio": null,
+    "dia": null,
+    "thumbnail": "assets/images/airflow-banner.jpg",
+    "destaque": true,
+    "minutos": 1
+  },
+  {
+    "id": "pipeline-primeiro",
+    "titulo": "🚀 Como criei meu primeiro pipeline de dados",
+    "descricao": "Aprendendo passo a passo na prática",
+    "categorias": [
+      "Aprendizado"
+    ],
+    "data": "2025-08-15T12:00:00.000Z",
+    "link": "posts/pipeline-primeiro.html",
+    "desafio": null,
+    "dia": null,
+    "thumbnail": "assets/images/post3.jpg",
+    "destaque": false,
+    "minutos": 1
   }
 ]

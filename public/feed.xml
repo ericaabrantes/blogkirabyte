@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Kirabyte</title>
+    <link>https://www.kirabyte.com.br/</link>
+    <description>Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.</description>
+    <language>pt-br</language>
+    <atom:link href="https://www.kirabyte.com.br/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Mon, 19 Oct 2026 15:56:14 GMT</lastBuildDate>
+    <item>
+      <title>Dia 04 de 30 - Desafio de Dados: Versão SQL</title>
+      <link>https://www.kirabyte.com.br/posts/sql-dia04.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/sql-dia04.html</guid>
+      <pubDate>Sun, 15 Mar 2026 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>SQL</category>
+      <description>Operadores Lógicos: Refinando a Busca</description>
+    </item>
+    <item>
+      <title>Dia 03 de 30 - Desafio de Dados: Versão SQL</title>
+      <link>https://www.kirabyte.com.br/posts/sql-dia03.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/sql-dia03.html</guid>
+      <pubDate>Sat, 14 Mar 2026 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>SQL</category>
+      <description>ORDER BY &amp; LIMIT: Organizando os Resultados</description>
+    </item>
+    <item>
+      <title>Dia 02 de 30 - Desafio de Dados: Versão SQL</title>
+      <link>https://www.kirabyte.com.br/posts/sql-dia02.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/sql-dia02.html</guid>
+      <pubDate>Fri, 13 Mar 2026 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>SQL</category>
+      <description>WHERE: Trazendo Apenas o Necessário</description>
+    </item>
+    <item>
+      <title>Dia 01 de 30 - Desafio de Dados: Versão SQL</title>
+      <link>https://www.kirabyte.com.br/posts/sql-dia01.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/sql-dia01.html</guid>
+      <pubDate>Thu, 12 Mar 2026 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>SQL</category>
+      <description>SELECT e FROM: O Ponto de Partida</description>
+    </item>
+    <item>
+      <title>Como passei na certificação Databricks: Guia Completo</title>
+      <link>https://www.kirabyte.com.br/posts/guia-certificacao-databricks.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/guia-certificacao-databricks.html</guid>
+      <pubDate>Thu, 22 Jan 2026 12:00:00 GMT</pubDate>
+      <category>Carreira</category><category>Certificação</category><category>Databricks</category><category>Estudo</category>
+      <description>Recentemente, compartilhei com vocês que fui aprovada no exame da Databricks, e a pergunta que mais recebi foi: &quot;O que você estudou para passar?&quot;. Para ajudar quem está nessa jornada, liberei o mapa da mina!</description>
+    </item>
+    <item>
+      <title>Dia 30 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia30.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia30.html</guid>
+      <pubDate>Sat, 06 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Conclusão</category><category>Lakehouse</category>
+      <description>Conclusão: 30 Dias de Imersão no Lakehouse</description>
+    </item>
+    <item>
+      <title>Dia 29 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia29.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia29.html</guid>
+      <pubDate>Fri, 05 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Delta Lake</category><category>Revisão</category>
+      <description>Revisão Focada III: Otimização e Controle do Delta Lake</description>
+    </item>
+    <item>
+      <title>Dia 28 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia28.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia28.html</guid>
+      <pubDate>Thu, 04 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>DLT</category><category>Revisão</category>
+      <description>Revisão Focada II: DLT e Produção</description>
+    </item>
+    <item>
+      <title>Dia 27 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia27.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia27.html</guid>
+      <pubDate>Wed, 03 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>PySpark</category><category>Revisão</category>
+      <description>Revisão Focada I: Ingestão e PySpark</description>
+    </item>
+    <item>
+      <title>Dia 26 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia26.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia26.html</guid>
+      <pubDate>Tue, 02 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Otimização</category><category>Cloud</category>
+      <description>Cluster Best Practices: Otimização de Custo e Performance</description>
+    </item>
+    <item>
+      <title>Dia 25 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia25.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia25.html</guid>
+      <pubDate>Mon, 01 Dec 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Governança</category><category>Sharing</category>
+      <description>Compartilhamento de Dados com Delta Sharing e Federation</description>
+    </item>
+    <item>
+      <title>Dia 24 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia24.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia24.html</guid>
+      <pubDate>Sun, 30 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Governança</category><category>Unity Catalog</category>
+      <description>Unity Catalog: O Centro de Governança do Lakehouse</description>
+    </item>
+    <item>
+      <title>Dia 23 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia23.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia23.html</guid>
+      <pubDate>Sat, 29 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Segurança</category><category>Governança</category>
+      <description>Gerenciamento de Acesso: Privilégios no Nível do Objeto</description>
+    </item>
+    <item>
+      <title>Dia 22 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia22.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia22.html</guid>
+      <pubDate>Fri, 28 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>SQL</category><category>BI</category>
+      <description>Databricks SQL: Análise de Alta Performance</description>
+    </item>
+    <item>
+      <title>Dia 21 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia21.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia21.html</guid>
+      <pubDate>Thu, 27 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>CI/CD</category><category>IaC</category>
+      <description>Deploying Jobs com Databricks Asset Bundles (DAB)</description>
+    </item>
+    <item>
+      <title>Dia 20 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia20.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia20.html</guid>
+      <pubDate>Wed, 26 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Orquestração</category>
+      <description>Lakeflow Jobs: Agendamento e Orquestração</description>
+    </item>
+    <item>
+      <title>Dia 19 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia19.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia19.html</guid>
+      <pubDate>Tue, 25 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>CDC</category><category>DLT</category>
+      <description>Processando CDC com Facilidade no DLT</description>
+    </item>
+    <item>
+      <title>Dia 18 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia18.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia18.html</guid>
+      <pubDate>Mon, 24 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>DLT</category>
+      <description>DLT: Pipelines Declarativos e Simplificados</description>
+    </item>
+    <item>
+      <title>Dia 17 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia17.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia17.html</guid>
+      <pubDate>Sun, 23 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Arquitetura</category>
+      <description>Arquitetura Multi-Hop: Organizando o Lakehouse</description>
+    </item>
+    <item>
+      <title>Dia 16 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia16.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia16.html</guid>
+      <pubDate>Sat, 22 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Auto Loader</category>
+      <description>Configurações do Auto Loader e o Rescue Data</description>
+    </item>
+    <item>
+      <title>Dia 15 de 30 Desafio de dados Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia15.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia15.html</guid>
+      <pubDate>Fri, 21 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Streaming</category>
+      <description>Ingestão Incremental com Auto Loader</description>
+    </item>
+    <item>
+      <title>Dia 14 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia14.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia14.html</guid>
+      <pubDate>Thu, 20 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Streaming</category>
+      <description>Fundamentos de Streaming: Processamento em Tempo Real</description>
+    </item>
+    <item>
+      <title>Dia 13 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia13.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia13.html</guid>
+      <pubDate>Wed, 19 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Spark SQL</category>
+      <description>Extensibilidade e Flexibilidade: UDFs e Higher Order Functions</description>
+    </item>
+    <item>
+      <title>Dia 12 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia12.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia12.html</guid>
+      <pubDate>Tue, 18 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>PySpark</category>
+      <description>Transformações Avançadas: Manipulando Complexidade</description>
+    </item>
+    <item>
+      <title>Dia 11 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia11.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia11.html</guid>
+      <pubDate>Mon, 17 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>SQL</category>
+      <description>Otimizando a Escrita: O Poder do MERGE INTO</description>
+    </item>
+    <item>
+      <title>Dia 10 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia10.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia10.html</guid>
+      <pubDate>Sun, 16 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>SQL</category>
+      <description>Consultando Arquivos na Fonte: Data Lake Querying</description>
+    </item>
+    <item>
+      <title>Dia 9 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia09.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia09.html</guid>
+      <pubDate>Sat, 15 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>SQL</category>
+      <description>Configurando Delta Tables e a Força das Views</description>
+    </item>
+    <item>
+      <title>Dia 8 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia08.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia08.html</guid>
+      <pubDate>Fri, 14 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Unity Catalog</category>
+      <description>Entidades Relacionais: Onde Dados e Catálogo se Encontram</description>
+    </item>
+    <item>
+      <title>Dia 7 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia07.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia07.html</guid>
+      <pubDate>Thu, 13 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Performance</category>
+      <description>Otimizando a Leitura: Optimize e ZORDER</description>
+    </item>
+    <item>
+      <title>Dia 6 de 30 - Desafio de Dados: Versão Databricks</title>
+      <link>https://www.kirabyte.com.br/posts/databricks-dia06.html</link>
+      <guid isPermaLink="true">https://www.kirabyte.com.br/posts/databricks-dia06.html</guid>
+      <pubDate>Wed, 12 Nov 2025 12:00:00 GMT</pubDate>
+      <category>Desafios</category><category>Engenharia de Dados</category><category>Databricks</category><category>Governança</category>
+      <description>Recursos Avançados: Governança do Esquema</description>
+    </item>
+  </channel>
+</rss>

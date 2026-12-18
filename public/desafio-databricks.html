@@ -1,42 +1,529 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>30 Dias de Databricks | Kirabyte Blog</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/desafios.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 Dias de Databricks · Kirabyte</title>
+  <meta name="description" content="Explorando a arquitetura Lakehouse, Spark, Delta Lake e Engenharia de Dados.">
+  <meta name="author" content="Érica Abrantes Ignatios">
+  
+  <link rel="canonical" href="https://www.kirabyte.com.br/desafio-databricks.html">
+  
+
+  <meta property="og:site_name" content="Kirabyte">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="30 Dias de Databricks">
+  <meta property="og:description" content="Explorando a arquitetura Lakehouse, Spark, Delta Lake e Engenharia de Dados.">
+  <meta property="og:url" content="https://www.kirabyte.com.br/desafio-databricks.html">
+  <meta property="og:image" content="https://www.kirabyte.com.br/assets/images/databricks-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="30 Dias de Databricks">
+  <meta name="twitter:description" content="Explorando a arquitetura Lakehouse, Spark, Delta Lake e Engenharia de Dados.">
+  <meta name="twitter:image" content="https://www.kirabyte.com.br/assets/images/databricks-banner.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#c2255c">
+  <link rel="alternate" type="application/rss+xml" title="Kirabyte" href="feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  
+
+  <script>
+  try{var t=localStorage.getItem('kb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  try{if(localStorage.getItem('kb-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  dataLayer.push({"site_name":"Kirabyte","page_type":"challenge","content_group":"desafio-databricks","challenge_name":"Databricks"});
+  </script>
+  <!-- GTM desligado: preencha gtmId em site.config.js -->
+  
 </head>
-<body>
-  <nav class="menu-global">
-    <div class="container">
-      <button class="menu-toggle" id="menu-toggle">&#9776;</button>
-      <ul class="menu-links" id="menu-links">
-        <li><a href="index.html">Início</a></li>
-        <li><a href="posts.html">Posts</a></li> 
-        <li><a href="sobre-blog.html">Sobre o Blog</a></li>
-        <!-- <li><a href="cursos.html">Cursos</a></li>
-        <li><a href="guia.html">Guia</a></li> -->
-        <li><a href="quizzes.html">Quizzes</a></li>
-        <!-- <li><a href="comunidade.html">Comunidade</a></li> -->
-        <li><a href="desafios.html" class="active">Desafios</a></li>
-      </ul>
+<body class="">
+  
+  
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Kirabyte, página inicial">
+        <span class="brand-mark" aria-hidden="true">🌸</span>
+        <span class="brand-name">Kirabyte</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul><li><a href="index.html">Início</a></li><li><a href="posts.html">Posts</a></li><li><a href="desafios.html" aria-current="page">Desafios</a></li><li><a href="quizzes.html">Quizzes</a></li><li><a href="sobre-blog.html">Sobre</a></li></ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+          <span class="when-light"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></span><span class="when-dark"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="when-closed"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="when-open"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        </button>
+      </div>
     </div>
-  </nav>
+  </header>
+  <main id="conteudo">
 
-  <main class="container desafio-page">
-    <h2>🧱 30 Dias de Databricks</h2>
-    <p>Acompanhe aqui minha jornada dominando o Lakehouse e Spark no Databricks.</p>
+    <section class="page-hero challenge-hero">
+      <div class="container challenge-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Você está em"><a href="index.html">Início</a> <span>/</span> <a href="desafios.html">Desafios</a></nav>
+          <h1>🧱 30 Dias de Databricks</h1>
+          <p class="muted">Explorando a arquitetura Lakehouse, Spark, Delta Lake e Engenharia de Dados.</p>
+          <div class="challenge-mini challenge-mini-lg">
+            <span class="bar"><span style="width:100%"></span></span>
+            <strong>30 de 30 dias publicados</strong>
+          </div>
+          <a class="btn btn-primary" href="posts/databricks-dia01.html">Começar pelo Dia 1 <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="challenge-hero-media"><picture><source srcset="assets/images/databricks-banner.webp" type="image/webp" sizes="(min-width: 900px) 480px, 100vw"><img src="assets/images/databricks-banner.png" alt="30 Dias de Databricks" width="1600" height="2385" fetchpriority="high" class=""></picture></div>
+      </div>
+    </section>
 
-    <div id="posts-databricks" class="desafio-grid"></div>
+    <section class="section container">
+      <h2 class="sr-only">Calendário do desafio</h2>
+      <ol class="days">
+        <li><a class="day done" href="posts/databricks-dia01.html" title="📅 Dia 1 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>01</a></li><li><a class="day done" href="posts/databricks-dia02.html" title="📅 Dia 2 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>02</a></li><li><a class="day done" href="posts/databricks-dia03.html" title="📅 Dia 3 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>03</a></li><li><a class="day done" href="posts/databricks-dia04.html" title="📅 Dia 4 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>04</a></li><li><a class="day done" href="posts/databricks-dia05.html" title="📅 Dia 5 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>05</a></li><li><a class="day done" href="posts/databricks-dia06.html" title="📅 Dia 6 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>06</a></li><li><a class="day done" href="posts/databricks-dia07.html" title="📅 Dia 7 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>07</a></li><li><a class="day done" href="posts/databricks-dia08.html" title="📅 Dia 8 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>08</a></li><li><a class="day done" href="posts/databricks-dia09.html" title="📅 Dia 9 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>09</a></li><li><a class="day done" href="posts/databricks-dia10.html" title="📅 Dia 10 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>10</a></li><li><a class="day done" href="posts/databricks-dia11.html" title="📅 Dia 11 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>11</a></li><li><a class="day done" href="posts/databricks-dia12.html" title="📅 Dia 12 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>12</a></li><li><a class="day done" href="posts/databricks-dia13.html" title="📅 Dia 13 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>13</a></li><li><a class="day done" href="posts/databricks-dia14.html" title="📅 Dia 14 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>14</a></li><li><a class="day done" href="posts/databricks-dia15.html" title="📅 Dia 15 de 30 Desafio de dados Versão Databricks"><span>Dia</span>15</a></li><li><a class="day done" href="posts/databricks-dia16.html" title="📅 Dia 16 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>16</a></li><li><a class="day done" href="posts/databricks-dia17.html" title="📅 Dia 17 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>17</a></li><li><a class="day done" href="posts/databricks-dia18.html" title="📅 Dia 18 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>18</a></li><li><a class="day done" href="posts/databricks-dia19.html" title="📅 Dia 19 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>19</a></li><li><a class="day done" href="posts/databricks-dia20.html" title="📅 Dia 20 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>20</a></li><li><a class="day done" href="posts/databricks-dia21.html" title="📅 Dia 21 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>21</a></li><li><a class="day done" href="posts/databricks-dia22.html" title="📅 Dia 22 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>22</a></li><li><a class="day done" href="posts/databricks-dia23.html" title="📅 Dia 23 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>23</a></li><li><a class="day done" href="posts/databricks-dia24.html" title="📅 Dia 24 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>24</a></li><li><a class="day done" href="posts/databricks-dia25.html" title="📅 Dia 25 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>25</a></li><li><a class="day done" href="posts/databricks-dia26.html" title="📅 Dia 26 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>26</a></li><li><a class="day done" href="posts/databricks-dia27.html" title="📅 Dia 27 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>27</a></li><li><a class="day done" href="posts/databricks-dia28.html" title="📅 Dia 28 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>28</a></li><li><a class="day done" href="posts/databricks-dia29.html" title="📅 Dia 29 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>29</a></li><li><a class="day done" href="posts/databricks-dia30.html" title="📅 Dia 30 de 30 - Desafio de Dados: Versão Databricks"><span>Dia</span>30</a></li>
+      </ol>
+    </section>
+
+    <section class="section container">
+      
+      <div class="section-head">
+        <div>
+          <h2>Todos os dias</h2>
+          
+        </div>
+        
+      </div>
+      <div class="grid grid-3">
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Lakehouse" data-busca="dia 1 de 30 - desafio de dados: versão databricks lakehouse architecture: o futuro da engenharia de dados desafios engenharia de dados databricks lakehouse">
+        <a class="card-link" href="posts/databricks-dia01.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia01databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia01databricks.jpeg" alt="" width="480" height="640" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 1</span>
+              <time datetime="2025-11-07T12:00:00.000Z">07 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 1 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Lakehouse Architecture: O Futuro da Engenharia de Dados</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks" data-busca="dia 2 de 30 - desafio de dados: versão databricks plataforma databricks: navegando no workspace e notebooks desafios engenharia de dados databricks">
+        <a class="card-link" href="posts/databricks-dia02.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia02databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia02databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 2</span>
+              <time datetime="2025-11-08T12:00:00.000Z">08 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 2 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Plataforma Databricks: Navegando no Workspace e Notebooks</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Cloud" data-busca="dia 3 de 30 - desafio de dados: versão databricks clusters e computação: o motor do databricks desafios engenharia de dados databricks cloud">
+        <a class="card-link" href="posts/databricks-dia03.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia03databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia03databricks.jpeg" alt="" width="480" height="640" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 3</span>
+              <time datetime="2025-11-09T12:00:00.000Z">09 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 3 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Clusters e Computação: O Motor do Databricks</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Delta Lake" data-busca="dia 4 de 30 - desafio de dados: versão databricks delta lake: o foco na confiabilidade (acid) desafios engenharia de dados databricks delta lake">
+        <a class="card-link" href="posts/databricks-dia04.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia04databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia04databricks.jpeg" alt="" width="480" height="640" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 4</span>
+              <time datetime="2025-11-10T12:00:00.000Z">10 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 4 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Delta Lake: O Foco na Confiabilidade (ACID)</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Delta Lake" data-busca="dia 5 de 30 - desafio de dados: versão databricks mão na massa com delta tables: versionamento desafios engenharia de dados databricks delta lake">
+        <a class="card-link" href="posts/databricks-dia05.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia05databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia05databricks.jpeg" alt="" width="480" height="640" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 5</span>
+              <time datetime="2025-11-11T12:00:00.000Z">11 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 5 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Mão na Massa com Delta Tables: Versionamento</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Governança" data-busca="dia 6 de 30 - desafio de dados: versão databricks recursos avançados: governança do esquema desafios engenharia de dados databricks governança">
+        <a class="card-link" href="posts/databricks-dia06.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia06databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia06databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 6</span>
+              <time datetime="2025-11-12T12:00:00.000Z">12 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 6 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Recursos Avançados: Governança do Esquema</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Performance" data-busca="dia 7 de 30 - desafio de dados: versão databricks otimizando a leitura: optimize e zorder desafios engenharia de dados databricks performance">
+        <a class="card-link" href="posts/databricks-dia07.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia07databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia07databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 7</span>
+              <time datetime="2025-11-13T12:00:00.000Z">13 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 7 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Otimizando a Leitura: Optimize e ZORDER</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Unity Catalog" data-busca="dia 8 de 30 - desafio de dados: versão databricks entidades relacionais: onde dados e catálogo se encontram desafios engenharia de dados databricks unity catalog">
+        <a class="card-link" href="posts/databricks-dia08.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia08databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia08databricks.jpeg" alt="" width="1280" height="1706" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 8</span>
+              <time datetime="2025-11-14T12:00:00.000Z">14 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 8 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Entidades Relacionais: Onde Dados e Catálogo se Encontram</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|SQL" data-busca="dia 9 de 30 - desafio de dados: versão databricks configurando delta tables e a força das views desafios engenharia de dados databricks sql">
+        <a class="card-link" href="posts/databricks-dia09.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia09databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia09databricks.jpeg" alt="" width="480" height="639" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 9</span>
+              <time datetime="2025-11-15T12:00:00.000Z">15 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 9 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Configurando Delta Tables e a Força das Views</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|SQL" data-busca="dia 10 de 30 - desafio de dados: versão databricks consultando arquivos na fonte: data lake querying desafios engenharia de dados databricks sql">
+        <a class="card-link" href="posts/databricks-dia10.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia10databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia10databricks.jpeg" alt="" width="480" height="640" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 10</span>
+              <time datetime="2025-11-16T12:00:00.000Z">16 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 10 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Consultando Arquivos na Fonte: Data Lake Querying</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|SQL" data-busca="dia 11 de 30 - desafio de dados: versão databricks otimizando a escrita: o poder do merge into desafios engenharia de dados databricks sql">
+        <a class="card-link" href="posts/databricks-dia11.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia11databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia11databricks.jpeg" alt="" width="480" height="640" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 11</span>
+              <time datetime="2025-11-17T12:00:00.000Z">17 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 11 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Otimizando a Escrita: O Poder do MERGE INTO</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|PySpark" data-busca="dia 12 de 30 - desafio de dados: versão databricks transformações avançadas: manipulando complexidade desafios engenharia de dados databricks pyspark">
+        <a class="card-link" href="posts/databricks-dia12.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia12databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia12databricks.jpeg" alt="" width="480" height="640" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 12</span>
+              <time datetime="2025-11-18T12:00:00.000Z">18 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 12 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Transformações Avançadas: Manipulando Complexidade</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Spark SQL" data-busca="dia 13 de 30 - desafio de dados: versão databricks extensibilidade e flexibilidade: udfs e higher order functions desafios engenharia de dados databricks spark sql">
+        <a class="card-link" href="posts/databricks-dia13.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia13databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia13databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 13</span>
+              <time datetime="2025-11-19T12:00:00.000Z">19 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 13 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Extensibilidade e Flexibilidade: UDFs e Higher Order Functions</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Streaming" data-busca="dia 14 de 30 - desafio de dados: versão databricks fundamentos de streaming: processamento em tempo real desafios engenharia de dados databricks streaming">
+        <a class="card-link" href="posts/databricks-dia14.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia14databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia14databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 14</span>
+              <time datetime="2025-11-20T12:00:00.000Z">20 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 14 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Fundamentos de Streaming: Processamento em Tempo Real</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Streaming" data-busca="dia 15 de 30 desafio de dados versão databricks ingestão incremental com auto loader desafios engenharia de dados databricks streaming">
+        <a class="card-link" href="posts/databricks-dia15.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia15databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia15databricks.jpeg" alt="" width="1280" height="1706" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 15</span>
+              <time datetime="2025-11-21T12:00:00.000Z">21 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 15 de 30 Desafio de dados Versão Databricks</h3>
+            <p class="card-excerpt">Ingestão Incremental com Auto Loader</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Auto Loader" data-busca="dia 16 de 30 - desafio de dados: versão databricks configurações do auto loader e o rescue data desafios engenharia de dados databricks auto loader">
+        <a class="card-link" href="posts/databricks-dia16.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia16databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia16databricks.jpeg" alt="" width="1280" height="1706" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 16</span>
+              <time datetime="2025-11-22T12:00:00.000Z">22 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 16 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Configurações do Auto Loader e o Rescue Data</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Arquitetura" data-busca="dia 17 de 30 - desafio de dados: versão databricks arquitetura multi-hop: organizando o lakehouse desafios engenharia de dados databricks arquitetura">
+        <a class="card-link" href="posts/databricks-dia17.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia17databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia17databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 17</span>
+              <time datetime="2025-11-23T12:00:00.000Z">23 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 17 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Arquitetura Multi-Hop: Organizando o Lakehouse</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|DLT" data-busca="dia 18 de 30 - desafio de dados: versão databricks dlt: pipelines declarativos e simplificados desafios engenharia de dados databricks dlt">
+        <a class="card-link" href="posts/databricks-dia18.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia18databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia18databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 18</span>
+              <time datetime="2025-11-24T12:00:00.000Z">24 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 18 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">DLT: Pipelines Declarativos e Simplificados</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|CDC|DLT" data-busca="dia 19 de 30 - desafio de dados: versão databricks processando cdc com facilidade no dlt desafios engenharia de dados databricks cdc dlt">
+        <a class="card-link" href="posts/databricks-dia19.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia19databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia19databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 19</span>
+              <time datetime="2025-11-25T12:00:00.000Z">25 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 19 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Processando CDC com Facilidade no DLT</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Orquestração" data-busca="dia 20 de 30 - desafio de dados: versão databricks lakeflow jobs: agendamento e orquestração desafios engenharia de dados databricks orquestração">
+        <a class="card-link" href="posts/databricks-dia20.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia20databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia20databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 20</span>
+              <time datetime="2025-11-26T12:00:00.000Z">26 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 20 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Lakeflow Jobs: Agendamento e Orquestração</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|CI/CD|IaC" data-busca="dia 21 de 30 - desafio de dados: versão databricks deploying jobs com databricks asset bundles (dab) desafios engenharia de dados databricks ci/cd iac">
+        <a class="card-link" href="posts/databricks-dia21.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia21databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia21databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 21</span>
+              <time datetime="2025-11-27T12:00:00.000Z">27 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 21 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Deploying Jobs com Databricks Asset Bundles (DAB)</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|SQL|BI" data-busca="dia 22 de 30 - desafio de dados: versão databricks databricks sql: análise de alta performance desafios engenharia de dados databricks sql bi">
+        <a class="card-link" href="posts/databricks-dia22.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia22databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia22databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 22</span>
+              <time datetime="2025-11-28T12:00:00.000Z">28 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 22 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Databricks SQL: Análise de Alta Performance</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Segurança|Governança" data-busca="dia 23 de 30 - desafio de dados: versão databricks gerenciamento de acesso: privilégios no nível do objeto desafios engenharia de dados databricks segurança governança">
+        <a class="card-link" href="posts/databricks-dia23.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia23databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia23databricks.jpeg" alt="" width="1280" height="1706" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 23</span>
+              <time datetime="2025-11-29T12:00:00.000Z">29 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 23 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Gerenciamento de Acesso: Privilégios no Nível do Objeto</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Governança|Unity Catalog" data-busca="dia 24 de 30 - desafio de dados: versão databricks unity catalog: o centro de governança do lakehouse desafios engenharia de dados databricks governança unity catalog">
+        <a class="card-link" href="posts/databricks-dia24.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia24databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia24databricks.jpeg" alt="" width="1280" height="1706" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 24</span>
+              <time datetime="2025-11-30T12:00:00.000Z">30 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 24 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Unity Catalog: O Centro de Governança do Lakehouse</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Governança|Sharing" data-busca="dia 25 de 30 - desafio de dados: versão databricks compartilhamento de dados com delta sharing e federation desafios engenharia de dados databricks governança sharing">
+        <a class="card-link" href="posts/databricks-dia25.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia25databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia25databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 25</span>
+              <time datetime="2025-12-01T12:00:00.000Z">01 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 25 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Compartilhamento de Dados com Delta Sharing e Federation</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Otimização|Cloud" data-busca="dia 26 de 30 - desafio de dados: versão databricks cluster best practices: otimização de custo e performance desafios engenharia de dados databricks otimização cloud">
+        <a class="card-link" href="posts/databricks-dia26.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia26databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia26databricks.jpeg" alt="" width="1280" height="1706" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 26</span>
+              <time datetime="2025-12-02T12:00:00.000Z">02 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 26 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Cluster Best Practices: Otimização de Custo e Performance</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|PySpark|Revisão" data-busca="dia 27 de 30 - desafio de dados: versão databricks revisão focada i: ingestão e pyspark desafios engenharia de dados databricks pyspark revisão">
+        <a class="card-link" href="posts/databricks-dia27.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia27databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia27databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 27</span>
+              <time datetime="2025-12-03T12:00:00.000Z">03 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 27 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Revisão Focada I: Ingestão e PySpark</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|DLT|Revisão" data-busca="dia 28 de 30 - desafio de dados: versão databricks revisão focada ii: dlt e produção desafios engenharia de dados databricks dlt revisão">
+        <a class="card-link" href="posts/databricks-dia28.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia28databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia28databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 28</span>
+              <time datetime="2025-12-04T12:00:00.000Z">04 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 28 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Revisão Focada II: DLT e Produção</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Delta Lake|Revisão" data-busca="dia 29 de 30 - desafio de dados: versão databricks revisão focada iii: otimização e controle do delta lake desafios engenharia de dados databricks delta lake revisão">
+        <a class="card-link" href="posts/databricks-dia29.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia29databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia29databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 29</span>
+              <time datetime="2025-12-05T12:00:00.000Z">05 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 29 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Revisão Focada III: Otimização e Controle do Delta Lake</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Conclusão|Lakehouse" data-busca="dia 30 de 30 - desafio de dados: versão databricks conclusão: 30 dias de imersão no lakehouse desafios engenharia de dados databricks conclusão lakehouse">
+        <a class="card-link" href="posts/databricks-dia30.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia30databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia30databricks.jpeg" alt="" width="800" height="1067" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 30</span>
+              <time datetime="2025-12-06T12:00:00.000Z">06 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 30 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Conclusão: 30 Dias de Imersão no Lakehouse</p>
+          </div>
+        </a>
+      </article></div>
+    </section>
   </main>
-
-  <footer>
-    <p>© 2025 Kirabyte Blog | Criado por Érica Abrantes Ignatios 🌸</p>
-    <p>Visite também: <a href="https://www.ericaignatios.com.br" target="_blank">www.ericaignatios.com.br</a></p>
+  
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🌸</span><span class="brand-name">Kirabyte</span></a>
+        <p class="footer-about">Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.</p>
+        <div class="social"><a href="https://www.youtube.com/@ericaignatios" target="_blank" rel="noopener" aria-label="YouTube" data-outbound="youtube"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14c.5-1.87.5-5.8.5-5.8s0-3.93-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></a><a href="https://github.com/ericaabrantes" target="_blank" rel="noopener" aria-label="GitHub" data-outbound="github"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="feed.xml" aria-label="Feed RSS"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></div>
+      </div>
+      <div>
+        <h2 class="footer-title">Navegação</h2>
+        <ul class="footer-links"><li><a href="index.html">Início</a></li><li><a href="posts.html">Posts</a></li><li><a href="desafios.html">Desafios</a></li><li><a href="quizzes.html">Quizzes</a></li><li><a href="sobre-blog.html">Sobre</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Desafios</h2>
+        <ul class="footer-links"><li><a href="desafio-databricks.html">30 Dias de Databricks</a></li><li><a href="desafio-airflow.html">30 Dias de Airflow</a></li><li><a href="desafio-sql.html">30 Dias de SQL</a></li></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kirabyte · Criado por <a href="https://www.ericaignatios.com.br" target="_blank" rel="noopener">Érica Abrantes Ignatios</a> 🌸</p>
+      <button type="button" class="link-btn" id="cookie-prefs">Preferências de cookies</button>
+    </div>
   </footer>
-
-  <script src="js/desafio-databricks.js"></script>
-  <script src="js/script.js"></script>
+  
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Consentimento de cookies" hidden>
+    <p>Usamos cookies de análise (Google Analytics) para entender quais conteúdos ajudam mais. Você escolhe. 🍪
+      <a href="privacidade.html">Saiba mais</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" data-consent="denied">Recusar</button>
+      <button type="button" class="btn btn-primary" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

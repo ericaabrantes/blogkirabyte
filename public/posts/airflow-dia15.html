@@ -1,88 +1,231 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎯 Dia 15 de 30 - Desafio de Dados – Versão Airflow | Kirabyte Blog</title>
-  <meta name="description" content="🔄 Integração com Scripts Externos (PowerShell e Shell) 💻🛠️">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎯 Dia 15 de 30 - Desafio de Dados – Versão Airflow · Kirabyte</title>
+  <meta name="description" content="Integração com Scripts Externos (PowerShell e Shell)">
+  <meta name="author" content="Érica Abrantes Ignatios">
   
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/post.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="canonical" href="https://www.kirabyte.com.br/posts/airflow-dia15.html">
+  
+
+  <meta property="og:site_name" content="Kirabyte">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dia 15 de 30 - Desafio de Dados – Versão Airflow">
+  <meta property="og:description" content="Integração com Scripts Externos (PowerShell e Shell)">
+  <meta property="og:url" content="https://www.kirabyte.com.br/posts/airflow-dia15.html">
+  <meta property="og:image" content="https://www.kirabyte.com.br/assets/images/desafios/airflow/airflow-dia15.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dia 15 de 30 - Desafio de Dados – Versão Airflow">
+  <meta name="twitter:description" content="Integração com Scripts Externos (PowerShell e Shell)">
+  <meta name="twitter:image" content="https://www.kirabyte.com.br/assets/images/desafios/airflow/airflow-dia15.jpeg">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#c2255c">
+  <link rel="alternate" type="application/rss+xml" title="Kirabyte" href="../feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  
+
+  <script>
+  try{var t=localStorage.getItem('kb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  try{if(localStorage.getItem('kb-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  dataLayer.push({"site_name":"Kirabyte","page_type":"post","content_group":"desafio-airflow","post_id":"airflow-dia15","post_title":"Dia 15 de 30 - Desafio de Dados – Versão Airflow","post_categories":"Desafios|Engenharia de Dados|Airflow|Aprendizado","post_date":"2025-09-06","reading_time":1,"challenge_name":"Airflow","challenge_day":15});
+  </script>
+  <!-- GTM desligado: preencha gtmId em site.config.js -->
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Dia 15 de 30 - Desafio de Dados – Versão Airflow","description":"Integração com Scripts Externos (PowerShell e Shell)","image":"https://www.kirabyte.com.br/assets/images/desafios/airflow/airflow-dia15.jpeg","datePublished":"2025-09-06T12:00:00.000Z","dateModified":"2025-09-06T12:00:00.000Z","inLanguage":"pt-BR","keywords":"Desafios, Engenharia de Dados, Airflow, Aprendizado","author":{"@type":"Person","name":"Érica Abrantes Ignatios","url":"https://www.ericaignatios.com.br"},"publisher":{"@type":"Organization","name":"Kirabyte","logo":{"@type":"ImageObject","url":"https://www.kirabyte.com.br/assets/apple-touch-icon.png"}},"mainEntityOfPage":"https://www.kirabyte.com.br/posts/airflow-dia15.html","isPartOf":{"@type":"CreativeWorkSeries","name":"30 Dias de Airflow","url":"https://www.kirabyte.com.br/desafio-airflow.html"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.kirabyte.com.br/"},{"@type":"ListItem","position":2,"name":"30 Dias de Airflow","item":"https://www.kirabyte.com.br/desafio-airflow.html"},{"@type":"ListItem","position":3,"name":"Dia 15 de 30 - Desafio de Dados – Versão Airflow"}]}]</script>
 </head>
-<body>
-  <!-- Menu Global -->
-  <nav class="menu-global">
-    <div class="container">
-      <button class="menu-toggle" id="menu-toggle">&#9776;</button>
-      <ul class="menu-links" id="menu-links">
-        <li><a href="../index.html">Início</a></li>
-        <li><a href="../posts.html" class="active">Posts</a></li>
-        <li><a href="../sobre-blog.html">Sobre o Blog</a></li>
-        <li><a href="../cursos.html">Cursos</a></li>
-        <li><a href="../guia.html">Guia</a></li>
-        <li><a href="../comunidade.html">Comunidade</a></li>
-        <li><a href="../desafios.html">Desafios</a></li>
-      </ul>
+<body class="page-post">
+  
+  
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Kirabyte, página inicial">
+        <span class="brand-mark" aria-hidden="true">🌸</span>
+        <span class="brand-name">Kirabyte</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul><li><a href="../index.html">Início</a></li><li><a href="../posts.html" aria-current="page">Posts</a></li><li><a href="../desafios.html">Desafios</a></li><li><a href="../quizzes.html">Quizzes</a></li><li><a href="../sobre-blog.html">Sobre</a></li></ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+          <span class="when-light"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></span><span class="when-dark"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="when-closed"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="when-open"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        </button>
+      </div>
     </div>
-  </nav>
+  </header>
+  <main id="conteudo">
 
-  <!-- Conteúdo do Post -->
-  <main class="container post-conteudo">
-    <article>
-      <p class="meta">
-        Publicado em 05 de setembro de 2025 | Categorias: Desafios, Engenharia de Dados, Airflow, Aprendizado
-         | Desafio: Airflow (Dia 15)
-      </p>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
+    <article class="post" data-post-id="airflow-dia15">
+      <header class="post-header container container-narrow">
+        <nav class="breadcrumb" aria-label="Você está em">
+          <a href="../index.html">Início</a> <span>/</span>
+          <a href="../desafio-airflow.html">30 Dias de Airflow</a>
+        </nav>
+        <div class="pills">
+          <a class="pill" href="../posts.html?categoria=Desafios">Desafios</a><a class="pill" href="../posts.html?categoria=Engenharia%20de%20Dados">Engenharia de Dados</a><a class="pill" href="../posts.html?categoria=Airflow">Airflow</a><a class="pill" href="../posts.html?categoria=Aprendizado">Aprendizado</a>
+        </div>
+        <h1 class="post-title">🎯 Dia 15 de 30 - Desafio de Dados – Versão Airflow</h1>
+        <p class="post-lead">🔄 Integração com Scripts Externos (PowerShell e Shell) 💻🛠️</p>
+        <div class="post-meta">
+          <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> <time datetime="2025-09-06T12:00:00.000Z">06 de setembro de 2025</time></span>
+          <span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> 1 min de leitura</span>
+          <span>por Érica Abrantes Ignatios</span>
+        </div>
+        
+        <a class="challenge-progress" href="../desafio-airflow.html">
+          <span class="challenge-progress-label">🌬️ 30 Dias de Airflow <strong>Dia 15 de 30</strong></span>
+          <span class="bar"><span style="width:50%"></span></span>
+        </a>
+      </header>
 
-      <img src="../assets/images/desafios/airflow/airflow-dia15.jpeg" alt="🎯 Dia 15 de 30 - Desafio de Dados – Versão Airflow" class="post-thumbnail" />
+      <figure class="post-cover container"><picture><source srcset="../assets/images/desafios/airflow/airflow-dia15.webp" type="image/webp" sizes="(min-width: 1100px) 1040px, 100vw"><img src="../assets/images/desafios/airflow/airflow-dia15.jpeg" alt="Dia 15 de 30 - Desafio de Dados – Versão Airflow" width="800" height="1066" fetchpriority="high" class=""></picture></figure>
 
-      <div class="post-body">
-        <h1>🎯 Dia 15 de 30 - Desafio de Dados – Versão Airflow</h1>
-<p>🔄 Integração com Scripts Externos (PowerShell e Shell) 💻🛠️</p>
+      <div class="post-layout container">
+        
+        <div class="post-body prose">
 <p>Hoje fui além do Python e explorei como o Airflow pode orquestrar <strong>scripts externos</strong>, como <code>.ps1</code> (PowerShell) e <code>.sh</code> (Shell Script). Usei o poderoso <strong><code>BashOperator</code></strong> para ambientes Linux/Unix e dei uma olhada no <strong><code>WinRMOperator</code></strong> para orquestrar scripts em máquinas Windows.</p>
-<h2>🧪 O que testei e aprendi:</h2>
+<h2 id="o-que-testei-e-aprendi">🧪 O que testei e aprendi:</h2>
 <ul>
 <li>✅ <strong>Execução de scripts via <code>bash_command</code></strong>: Aprendi a chamar scripts <code>.sh</code> armazenados no ambiente da DAG, passando argumentos de forma dinâmica.</li>
 <li>✅ <strong>Configuração de Conexões Remotas</strong>: Entendi o princípio de uso de <em>Operators</em> como o <code>WinRMOperator</code> para se conectar a servidores externos e executar comandos.</li>
 <li>✅ <strong>Teste local com Docker e CMD</strong>: Usei o ambiente Docker para simular a execução desses comandos em um contexto controlado.</li>
 <li>✅ <strong>Validação de arquivos</strong>: Aplicação prática para checar a existência ou o status de arquivos em servidores externos antes de prosseguir com o pipeline.</li>
 </ul>
-<h2>✨ Reflexão do Dia</h2>
+<h2 id="reflexao-do-dia">✨ Reflexão do Dia</h2>
 <p>O Airflow é um <strong>maestro</strong>, não um instrumentista. Hoje percebi que ele pode acionar o que eu quiser — seja código Python puro, scripts de shell, chamadas de API ou até mesmo outras DAGs. Essa capacidade de abstração e orquestração em nível macro é o que o torna a ferramenta padrão da indústria. Basta saber orquestrar com responsabilidade e segurança!</p>
 <p>Cruzando a metade do desafio com maestria!</p>
 <p>💫💻📚🌸🎯</p>
 <hr>
 <p>🦋 <strong>Dia 06/09/2025</strong>
-📌 Portfólio: <a href="https://ericaignatios.com.br">ericaignatios.com.br</a>
-📸 Instagram: <a href="https://instagram.com/ericaignatios">@ericaignatios</a>
-💻 GitHub: <a href="https://github.com/ericaabrantes">github.com/ericaabrantes</a></p>
+📌 Portfólio: <a href="https://ericaignatios.com.br" target="_blank" rel="noopener">ericaignatios.com.br</a>
+📸 Instagram: <a href="https://instagram.com/ericaignatios" target="_blank" rel="noopener">@ericaignatios</a>
+💻 GitHub: <a href="https://github.com/ericaabrantes" target="_blank" rel="noopener">github.com/ericaabrantes</a></p>
 <p>🔗 [Ver post no LinkedIn](</p>
 
+        </div>
       </div>
+
+      <footer class="post-footer container container-narrow">
+        
+    <div class="share" data-share-url="https://www.kirabyte.com.br/posts/airflow-dia15.html" data-share-title="Dia 15 de 30 - Desafio de Dados – Versão Airflow">
+      <span class="share-label">Compartilhe</span>
+      <div class="share-buttons">
+        <a class="share-btn share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.kirabyte.com.br%2Fposts%2Fairflow-dia15.html" target="_blank" rel="noopener" data-share="linkedin" aria-label="Compartilhar no LinkedIn"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a><a class="share-btn share-whatsapp" href="https://api.whatsapp.com/send?text=Dia%2015%20de%2030%20-%20Desafio%20de%20Dados%20%E2%80%93%20Vers%C3%A3o%20Airflow%20https%3A%2F%2Fwww.kirabyte.com.br%2Fposts%2Fairflow-dia15.html" target="_blank" rel="noopener" data-share="whatsapp" aria-label="Compartilhar no WhatsApp"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></svg></a><a class="share-btn share-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.kirabyte.com.br%2Fposts%2Fairflow-dia15.html&text=Dia%2015%20de%2030%20-%20Desafio%20de%20Dados%20%E2%80%93%20Vers%C3%A3o%20Airflow" target="_blank" rel="noopener" data-share="x" aria-label="Compartilhar no X (Twitter)"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.49l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.3 19.5h2.04L6.48 3.24H4.3L17.6 20.65Z"/></svg></a><a class="share-btn share-telegram" href="https://t.me/share/url?url=https%3A%2F%2Fwww.kirabyte.com.br%2Fposts%2Fairflow-dia15.html&text=Dia%2015%20de%2030%20-%20Desafio%20de%20Dados%20%E2%80%93%20Vers%C3%A3o%20Airflow" target="_blank" rel="noopener" data-share="telegram" aria-label="Compartilhar no Telegram"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M23.91 3.79 20.3 20.84c-.25 1.21-.98 1.5-2 .94l-5.5-4.07-2.66 2.57c-.3.3-.55.56-1.1.56-.72 0-.6-.27-.84-.95L6.3 13.7l-5.45-1.7c-1.18-.35-1.19-1.16.26-1.75L22.39 2.1c.97-.43 1.9.24 1.52 1.69Z"/></svg></a>
+        <button type="button" class="share-btn" data-share="copy" aria-label="Copiar link"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+        <button type="button" class="share-btn share-native" data-share="native" aria-label="Mais opções de compartilhamento" hidden><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button>
+      </div>
+      <span class="share-feedback" role="status" aria-live="polite"></span>
+    </div>
+
+        
+        <nav class="series-nav" aria-label="Navegação do desafio">
+          <a class="series-link prev" href="../posts/airflow-dia14.html"><span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Dia 14</span><strong>🎯 Dia 14 de 30 - Desafio de Dados – Versão Airflow</strong></a>
+          <a class="series-link next" href="../posts/airflow-dia16.html"><span>Dia 16 <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><strong>🎯 Dia 16 de 30 - Desafio de Dados – Versão Airflow</strong></a>
+        </nav>
+
+        <div class="author-box">
+          <span class="author-avatar" aria-hidden="true">🌸</span>
+          <div>
+            <p class="author-name">Érica Abrantes Ignatios</p>
+            <p class="muted">Engenheira de Dados, criadora do Kirabyte. Compartilho a jornada de estudos em dados com desafios práticos, simulados e conteúdo no YouTube.</p>
+            <p><a class="link-arrow" href="../sobre-blog.html">Conheça o blog <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></p>
+          </div>
+        </div>
+
+        <!-- Comentários desligados: preencha giscus.repoId e giscus.categoriaId em site.config.js -->
+      </footer>
     </article>
 
-    <!-- Botões de Compartilhamento -->
-    <div class="post-compartilhar">
-      <span>Compartilhe:</span>
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://kirabyte.com.br/airflow-dia15.html" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i></a>
-      <a href="https://api.whatsapp.com/send?text=Olha%20esse%20post:%20https://kirabyte.com.br/airflow-dia15.html" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i></a>
-      <a href="https://twitter.com/intent/tweet?url=https://kirabyte.com.br/airflow-dia15.html&text=Olha%20esse%20post!" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter"></i></a>
-    </div>
-
-    <!-- Navegação -->
-    <div class="post-nav">
-      <a href="../posts.html" class="btn">⬅ Voltar para Posts</a>
-    </div>
+    
+    <section class="section container">
+      <div class="section-head"><h2>Continue lendo</h2></div>
+      <div class="grid grid-3">
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|SQL" data-busca="dia 04 de 30 - desafio de dados: versão sql operadores lógicos: refinando a busca desafios engenharia de dados sql">
+        <a class="card-link" href="../posts/sql-dia04.html">
+          <div class="card-media"><picture><source srcset="../assets/images/desafios/sql/dia04sql.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="../assets/images/desafios/sql/dia04sql.jpeg" alt="" width="800" height="1000" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">SQL · Dia 4</span>
+              <time datetime="2026-03-15T12:00:00.000Z">15 de mar. de 2026</time>
+            </div>
+            <h3 class="card-title">📅 Dia 04 de 30 - Desafio de Dados: Versão SQL</h3>
+            <p class="card-excerpt">Operadores Lógicos: Refinando a Busca</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|SQL" data-busca="dia 03 de 30 - desafio de dados: versão sql order by &amp; limit: organizando os resultados desafios engenharia de dados sql">
+        <a class="card-link" href="../posts/sql-dia03.html">
+          <div class="card-media"><picture><source srcset="../assets/images/desafios/sql/dia03sql.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="../assets/images/desafios/sql/dia03sql.jpeg" alt="" width="800" height="1000" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">SQL · Dia 3</span>
+              <time datetime="2026-03-14T12:00:00.000Z">14 de mar. de 2026</time>
+            </div>
+            <h3 class="card-title">📅 Dia 03 de 30 - Desafio de Dados: Versão SQL</h3>
+            <p class="card-excerpt">ORDER BY &amp; LIMIT: Organizando os Resultados</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|SQL" data-busca="dia 02 de 30 - desafio de dados: versão sql where: trazendo apenas o necessário desafios engenharia de dados sql">
+        <a class="card-link" href="../posts/sql-dia02.html">
+          <div class="card-media"><picture><source srcset="../assets/images/desafios/sql/dia02sql.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="../assets/images/desafios/sql/dia02sql.jpeg" alt="" width="800" height="1000" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">SQL · Dia 2</span>
+              <time datetime="2026-03-13T12:00:00.000Z">13 de mar. de 2026</time>
+            </div>
+            <h3 class="card-title">📅 Dia 02 de 30 - Desafio de Dados: Versão SQL</h3>
+            <p class="card-excerpt">WHERE: Trazendo Apenas o Necessário</p>
+          </div>
+        </a>
+      </article></div>
+    </section>
   </main>
-
-  <!-- Footer -->
-  <footer>
-    <p>© 2025 Kirabyte Blog | Criado por Érica Abrantes Ignatios 🌸</p>
-    <p>Visite também: <a href="https://www.ericaignatios.com.br" target="_blank">www.ericaignatios.com.br</a></p>
+  
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">🌸</span><span class="brand-name">Kirabyte</span></a>
+        <p class="footer-about">Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.</p>
+        <div class="social"><a href="https://www.youtube.com/@ericaignatios" target="_blank" rel="noopener" aria-label="YouTube" data-outbound="youtube"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14c.5-1.87.5-5.8.5-5.8s0-3.93-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></a><a href="https://github.com/ericaabrantes" target="_blank" rel="noopener" aria-label="GitHub" data-outbound="github"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="../feed.xml" aria-label="Feed RSS"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></div>
+      </div>
+      <div>
+        <h2 class="footer-title">Navegação</h2>
+        <ul class="footer-links"><li><a href="../index.html">Início</a></li><li><a href="../posts.html">Posts</a></li><li><a href="../desafios.html">Desafios</a></li><li><a href="../quizzes.html">Quizzes</a></li><li><a href="../sobre-blog.html">Sobre</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Desafios</h2>
+        <ul class="footer-links"><li><a href="../desafio-databricks.html">30 Dias de Databricks</a></li><li><a href="../desafio-airflow.html">30 Dias de Airflow</a></li><li><a href="../desafio-sql.html">30 Dias de SQL</a></li></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kirabyte · Criado por <a href="https://www.ericaignatios.com.br" target="_blank" rel="noopener">Érica Abrantes Ignatios</a> 🌸</p>
+      <button type="button" class="link-btn" id="cookie-prefs">Preferências de cookies</button>
+    </div>
   </footer>
-
-  <script src="../js/script.js"></script>
+  
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Consentimento de cookies" hidden>
+    <p>Usamos cookies de análise (Google Analytics) para entender quais conteúdos ajudam mais. Você escolhe. 🍪
+      <a href="../privacidade.html">Saiba mais</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" data-consent="denied">Recusar</button>
+      <button type="button" class="btn btn-primary" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
+  <script src="../js/main.js" defer></script>
 </body>
 </html>

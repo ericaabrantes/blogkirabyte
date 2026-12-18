@@ -1,96 +1,78 @@
-document.addEventListener("DOMContentLoaded", async () => {
-  const postsContainer = document.getElementById("posts-list");
-  const categoriasMenu = document.getElementById("categorias-menu");
-  const buscaInput = document.getElementById("busca-posts");
-  const btnCarregarMais = document.getElementById("btn-carregar-mais");
+// Busca, filtro por categoria e paginação da página de posts.
+// Os cards já vêm prontos no HTML (bom para SEO); aqui só mostramos/escondemos.
+(function () {
+  "use strict";
+  var POR_PAGINA = 12;
+  var grid = document.getElementById("posts-grid");
+  if (!grid) return;
 
-  let posts = [];
-  let postsFiltrados = [];
-  let postsExibidos = 0;
-  const POSTS_POR_PAGINA = 6;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  var input = document.getElementById("busca-posts");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var btnMais = document.getElementById("btn-carregar-mais");
+  var vazio = document.getElementById("posts-vazio");
+  var info = document.getElementById("results-info");
+  var track = window.kbTrack || function () {};
 
-  try {
-    const res = await fetch("posts.json");
-    if (!res.ok) throw new Error("Erro ao carregar posts.json");
+  var params = new URLSearchParams(location.search);
+  var categoria = params.get("categoria") || "";
+  var termo = params.get("q") || "";
+  var limite = POR_PAGINA;
+  input.value = termo;
 
-    posts = await res.json();
-    postsFiltrados = posts; // começa mostrando todos
+  var normalizar = function (s) {
+    return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  };
 
-    // 🔹 Extrair categorias únicas (suporta múltiplas categorias)
-    const categorias = ["Todos", ...new Set(posts.flatMap(p => p.categorias || []))];
-
-    // 🔹 Renderizar botões de categoria
-    categoriasMenu.innerHTML = categorias.map(cat => `
-      <button class="categoria-btn" data-categoria="${cat}">${cat}</button>
-    `).join("");
-
-    // 🔹 Renderizar posts (paginado)
-    function renderPosts(reset = false) {
-      if (reset) {
-        postsExibidos = 0;
-        postsContainer.innerHTML = "";
-      }
-
-      const proximaPagina = postsFiltrados.slice(postsExibidos, postsExibidos + POSTS_POR_PAGINA);
-
-      postsContainer.innerHTML += proximaPagina.map(post => `
-        <a href="${post.link}" class="destaque-card">
-          <span class="badge">${(post.categorias || []).join(", ")}</span>
-          <img src="${post.thumbnail}" alt="${post.titulo}" />
-          <h3>${post.titulo}</h3>
-          <p>${post.descricao}</p>
-        </a>
-      `).join("");
-
-      postsExibidos += proximaPagina.length;
-
-      // Mostrar ou esconder botão "Carregar mais"
-      if (postsExibidos >= postsFiltrados.length) {
-        btnCarregarMais.style.display = "none";
-      } else {
-        btnCarregarMais.style.display = "block";
-      }
-    }
-
-    // 🔹 Render inicial
-    renderPosts(true);
-
-    // 🔹 Clique em categorias
-    categoriasMenu.addEventListener("click", e => {
-      if (e.target.classList.contains("categoria-btn")) {
-        const categoria = e.target.getAttribute("data-categoria");
-
-        postsFiltrados = categoria === "Todos"
-          ? posts
-          : posts.filter(p => (p.categorias || []).includes(categoria));
-
-        // Atualiza active
-        document.querySelectorAll(".categoria-btn").forEach(b => b.classList.remove("active"));
-        e.target.classList.add("active");
-
-        renderPosts(true);
-      }
+  function aplicar() {
+    var t = normalizar(termo.trim());
+    var visiveis = cards.filter(function (c) {
+      var okCat = !categoria || c.dataset.categorias.split("|").indexOf(categoria) !== -1;
+      var okBusca = !t || normalizar(c.dataset.busca).indexOf(t) !== -1;
+      return okCat && okBusca;
     });
+    cards.forEach(function (c) { c.hidden = true; });
+    visiveis.slice(0, limite).forEach(function (c) { c.hidden = false; });
 
-    // 🔹 Busca em tempo real
-    buscaInput.addEventListener("input", e => {
-      const termo = e.target.value.toLowerCase();
+    btnMais.hidden = visiveis.length <= limite;
+    vazio.hidden = visiveis.length > 0;
+    info.textContent = categoria || t
+      ? visiveis.length + (visiveis.length === 1 ? " post encontrado" : " posts encontrados")
+      : "";
+    chips.forEach(function (ch) { ch.setAttribute("aria-pressed", String(ch.dataset.categoria === categoria)); });
 
-      postsFiltrados = posts.filter(p =>
-        p.titulo.toLowerCase().includes(termo) ||
-        p.descricao.toLowerCase().includes(termo) ||
-        (p.categorias || []).some(c => c.toLowerCase().includes(termo))
-      );
-
-      renderPosts(true);
-    });
-
-    // 🔹 Botão "Carregar mais"
-    btnCarregarMais.addEventListener("click", () => {
-      renderPosts(false);
-    });
-
-  } catch (err) {
-    postsContainer.innerHTML = `<p>Erro: ${err.message}</p>`;
+    var url = new URL(location.href);
+    categoria ? url.searchParams.set("categoria", categoria) : url.searchParams.delete("categoria");
+    termo ? url.searchParams.set("q", termo) : url.searchParams.delete("q");
+    history.replaceState(null, "", url);
+    return visiveis.length;
   }
-});
+
+  chips.forEach(function (ch) {
+    ch.addEventListener("click", function () {
+      categoria = ch.dataset.categoria;
+      limite = POR_PAGINA;
+      aplicar();
+      track("select_content", { content_type: "category", item_id: categoria || "Todos" });
+    });
+  });
+
+  var timer;
+  input.addEventListener("input", function () {
+    termo = input.value;
+    limite = POR_PAGINA;
+    var total = aplicar();
+    clearTimeout(timer);
+    if (termo.trim().length >= 3) {
+      timer = setTimeout(function () { track("search", { search_term: termo.trim(), results_count: total }); }, 1000);
+    }
+  });
+
+  btnMais.addEventListener("click", function () {
+    limite += POR_PAGINA;
+    aplicar();
+    track("load_more", { items_visible: limite });
+  });
+
+  aplicar();
+})();

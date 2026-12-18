@@ -1,84 +1,141 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz: Airflow | Kirabyte Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz: Apache Airflow Fundamentals · Kirabyte</title>
+  <meta name="description" content="DAGs, Operators, Sensors, XComs e orquestração de pipelines.">
+  <meta name="author" content="Érica Abrantes Ignatios">
   
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="canonical" href="https://www.kirabyte.com.br/quiz-airflow.html">
+  
 
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/quiz.css"> 
+  <meta property="og:site_name" content="Kirabyte">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quiz: Apache Airflow Fundamentals">
+  <meta property="og:description" content="DAGs, Operators, Sensors, XComs e orquestração de pipelines.">
+  <meta property="og:url" content="https://www.kirabyte.com.br/quiz-airflow.html">
+  <meta property="og:image" content="https://www.kirabyte.com.br/assets/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quiz: Apache Airflow Fundamentals">
+  <meta name="twitter:description" content="DAGs, Operators, Sensors, XComs e orquestração de pipelines.">
+  <meta name="twitter:image" content="https://www.kirabyte.com.br/assets/og-default.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#c2255c">
+  <link rel="alternate" type="application/rss+xml" title="Kirabyte" href="feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  
+
+  <script>
+  try{var t=localStorage.getItem('kb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  try{if(localStorage.getItem('kb-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  dataLayer.push({"site_name":"Kirabyte","page_type":"quiz","content_group":"quizzes","quiz_name":"airflow"});
+  </script>
+  <!-- GTM desligado: preencha gtmId em site.config.js -->
+  
 </head>
-<body>
-
-  <nav class="menu-global">
-    <div class="container">
-      <button class="menu-toggle" id="menu-toggle">&#9776;</button>
-      <ul class="menu-links" id="menu-links">
-        <li><a href="index.html">Início</a></li>
-        <li><a href="posts.html">Posts</a></li> 
-        <li><a href="sobre-blog.html">Sobre o Blog</a></li>
-        <li><a href="quizzes.html">Quizzes</a></li>
-        <li><a href="desafios.html">Desafios</a></li>
-      </ul>
-    </div>
-  </nav>
+<body class="">
   
-  <section class="hero" style="background: linear-gradient(135deg, #00C7D4 0%, #007A85 100%); color: white;">
-    <div class="container text-center">
-      <h2>🌬️ Desafio Airflow</h2> <p>Teste seus conhecimentos para a orquestração de dados.</p>
+  
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Kirabyte, página inicial">
+        <span class="brand-mark" aria-hidden="true">🌸</span>
+        <span class="brand-name">Kirabyte</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul><li><a href="index.html">Início</a></li><li><a href="posts.html">Posts</a></li><li><a href="desafios.html">Desafios</a></li><li><a href="quizzes.html" aria-current="page">Quizzes</a></li><li><a href="sobre-blog.html">Sobre</a></li></ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+          <span class="when-light"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></span><span class="when-dark"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="when-closed"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="when-open"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        </button>
+      </div>
     </div>
-  </section>
+  </header>
+  <main id="conteudo">
 
-  <main class="quiz-wrapper">
-    <div class="quiz-container">
-        
+    <section class="page-hero">
+      <div class="container container-narrow">
+        <nav class="breadcrumb" aria-label="Você está em"><a href="index.html">Início</a> <span>/</span> <a href="quizzes.html">Quizzes</a></nav>
+        <h1>🌬️ Apache Airflow Fundamentals</h1>
+        <p class="muted">DAGs, Operators, Sensors, XComs e orquestração de pipelines.</p>
+      </div>
+    </section>
+    <section class="section container container-narrow">
+      <div class="quiz" id="quiz" data-quiz="airflow">
         <div id="quiz-screen">
-            <div class="header-quiz">
-                <h2 id="topic-title" style="color: #007A85;">Airflow Fundamentals</h2>
-                <span class="score-display">Questão <span id="current-q">1</span>/<span id="total-q">5</span></span>
-            </div>
-
-            <div class="question-text" id="question">Carregando...</div>
-            
-            <div id="options-container">
-                </div>
-
-            <div class="explanation" id="explanation" style="border-left-color: #007A85;">
-                <span id="explanation-text"></span>
-            </div>
-
-            <button class="btn-next" id="next-btn" onclick="nextQuestion()" style="background-color: #007A85;">Próxima Pergunta <i class="bi bi-arrow-right"></i></button>
-            <div style="clear:both;"></div>
+          <div class="quiz-top">
+            <span class="muted">Questão <strong id="current-q">1</strong> de <span id="total-q">50</span></span>
+            <span class="muted">Acertos: <strong id="score-live">0</strong></span>
+          </div>
+          <div class="bar quiz-bar"><span id="quiz-bar"></span></div>
+          <h2 class="quiz-question" id="question">Carregando…</h2>
+          <div class="quiz-options" id="options-container"></div>
+          <div class="quiz-explanation" id="explanation" hidden></div>
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-primary" id="next-btn" hidden>Próxima <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
-
-        <div id="result-screen" class="result-screen">
-            <h3 style="color: #007A85;">Quiz Finalizado! 🌬️</h3>
-            <p>Sua pontuação final foi:</p>
-            <h1 style="font-size: 3rem; margin: 10px 0; color: var(--preto-suave);">
-                <span id="final-score">0</span>/<span id="final-total">0</span>
-            </h1>
-            <p>Revise os conceitos e tente novamente para fixar!</p>
-            
-            <button class="btn" onclick="restartQuiz()" style="background-color: #007A85; border: none;">Reiniciar Quiz</button>
-            <br><br>
-            
-            <a href="quizzes.html" style="color: #007A85;">Voltar para Quizzes</a>
+        <div id="result-screen" class="quiz-result" hidden>
+          <p class="eyebrow">Quiz finalizado 🌬️</p>
+          <p class="quiz-score"><span id="final-score">0</span>/<span id="final-total">0</span></p>
+          <p id="result-msg" class="muted"></p>
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary" id="restart-btn">Refazer quiz</button>
+            <a class="btn btn-ghost" href="quizzes.html">Outros quizzes</a>
+          </div>
         </div>
-
-    </div>
+        <noscript><p>Ative o JavaScript para fazer o quiz.</p></noscript>
+      </div>
+    </section>
   </main>
-
-  <footer>
-    <p>© 2025 Kirabyte Blog | Criado por Érica Abrantes Ignatios 🌸</p>
-    <p>Visite também: <a href="https://www.ericaignatios.com.br" target="_blank">www.ericaignatios.com.br</a></p>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/script.js"></script> 
   
-  <script src="js/quiz-airflow.js"></script> 
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🌸</span><span class="brand-name">Kirabyte</span></a>
+        <p class="footer-about">Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.</p>
+        <div class="social"><a href="https://www.youtube.com/@ericaignatios" target="_blank" rel="noopener" aria-label="YouTube" data-outbound="youtube"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14c.5-1.87.5-5.8.5-5.8s0-3.93-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></a><a href="https://github.com/ericaabrantes" target="_blank" rel="noopener" aria-label="GitHub" data-outbound="github"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="feed.xml" aria-label="Feed RSS"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></div>
+      </div>
+      <div>
+        <h2 class="footer-title">Navegação</h2>
+        <ul class="footer-links"><li><a href="index.html">Início</a></li><li><a href="posts.html">Posts</a></li><li><a href="desafios.html">Desafios</a></li><li><a href="quizzes.html">Quizzes</a></li><li><a href="sobre-blog.html">Sobre</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Desafios</h2>
+        <ul class="footer-links"><li><a href="desafio-databricks.html">30 Dias de Databricks</a></li><li><a href="desafio-airflow.html">30 Dias de Airflow</a></li><li><a href="desafio-sql.html">30 Dias de SQL</a></li></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kirabyte · Criado por <a href="https://www.ericaignatios.com.br" target="_blank" rel="noopener">Érica Abrantes Ignatios</a> 🌸</p>
+      <button type="button" class="link-btn" id="cookie-prefs">Preferências de cookies</button>
+    </div>
+  </footer>
+  
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Consentimento de cookies" hidden>
+    <p>Usamos cookies de análise (Google Analytics) para entender quais conteúdos ajudam mais. Você escolhe. 🍪
+      <a href="privacidade.html">Saiba mais</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" data-consent="denied">Recusar</button>
+      <button type="button" class="btn btn-primary" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
+  <script src="js/main.js" defer></script>
+  <script src="js/quiz-data/airflow.js" defer></script>
+  <script src="js/quiz.js" defer></script>
 </body>
 </html>

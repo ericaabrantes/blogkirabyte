@@ -1,19 +1,24 @@
 {
   "name": "kirabyte",
   "version": "1.0.0",
-  "description": "Blog Kirabyte - posts em Markdown convertidos para HTML",
-  "main": "posts.js",
+  "description": "Blog Kirabyte: Engenharia de Dados descomplicada (gerador estático próprio)",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "gerar": "node gerar-posts.js",
-    "build": "npm run gerar"
+    "build": "node scripts/build.js",
+    "gerar": "npm run build",
+    "dev": "npm run build && node scripts/serve.js",
+    "serve": "node scripts/serve.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ericaabrantes/blogkirabyte.git"
   },
-  "keywords": ["blog", "markdown", "kirabyte", "static-site"],
+  "keywords": [
+    "blog",
+    "markdown",
+    "kirabyte",
+    "static-site"
+  ],
   "author": "Érica Abrantes Ignatios",
   "license": "MIT",
   "bugs": {
@@ -21,6 +26,12 @@
   },
   "homepage": "https://github.com/ericaabrantes/blogkirabyte#readme",
   "dependencies": {
-    "marked": "^16.2.1"
+    "marked": "^16.2.1",
+    "highlight.js": "^11.10.0",
+    "marked-highlight": "^2.2.3",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

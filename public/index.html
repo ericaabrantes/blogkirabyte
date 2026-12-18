@@ -1,241 +1,371 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kirabyte Blog</title>
-  <!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirabyte · Engenharia de Dados descomplicada</title>
+  <meta name="description" content="Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.">
+  <meta name="author" content="Érica Abrantes Ignatios">
+  
+  <link rel="canonical" href="https://www.kirabyte.com.br/">
+  
 
-<!-- Bootstrap Icons -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <meta property="og:site_name" content="Kirabyte">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kirabyte">
+  <meta property="og:description" content="Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.">
+  <meta property="og:url" content="https://www.kirabyte.com.br/">
+  <meta property="og:image" content="https://www.kirabyte.com.br/assets/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kirabyte">
+  <meta name="twitter:description" content="Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.">
+  <meta name="twitter:image" content="https://www.kirabyte.com.br/assets/og-default.png">
 
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/blog.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#c2255c">
+  <link rel="alternate" type="application/rss+xml" title="Kirabyte" href="feed.xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  
+
+  <script>
+  try{var t=localStorage.getItem('kb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  try{if(localStorage.getItem('kb-consent')==='granted'){gtag('consent','update',{analytics_storage:'granted'});}}catch(e){}
+  dataLayer.push({"site_name":"Kirabyte","page_type":"home","content_group":"home"});
+  </script>
+  <!-- GTM desligado: preencha gtmId em site.config.js -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kirabyte","url":"https://www.kirabyte.com.br/","inLanguage":"pt-BR","author":{"@type":"Person","name":"Érica Abrantes Ignatios","url":"https://www.ericaignatios.com.br"}}</script>
 </head>
-<body>
-  <!-- Header -->
+<body class="page-home">
+  
+  
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
-    <div class="container">
-      <h1 class="logo">🌸 Kirabyte Blog</h1>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="index.html">Início</a></li>
-          <li><a href="#aprendizado">Aprendizado</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#carreira">Carreira</a></li>
-          <li><a href="#lifestyle">Lifestyle</a></li>
-        </ul>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Kirabyte, página inicial">
+        <span class="brand-mark" aria-hidden="true">🌸</span>
+        <span class="brand-name">Kirabyte</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul><li><a href="index.html" aria-current="page">Início</a></li><li><a href="posts.html">Posts</a></li><li><a href="desafios.html">Desafios</a></li><li><a href="quizzes.html">Quizzes</a></li><li><a href="sobre-blog.html">Sobre</a></li></ul>
       </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+          <span class="when-light"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg></span><span class="when-dark"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="when-closed"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="when-open"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        </button>
+      </div>
     </div>
   </header>
-  <!-- Menu Global -->
-<nav class="menu-global">
-    <div class="container">
-      <button class="menu-toggle" id="menu-toggle">&#9776;</button>
-      <ul class="menu-links" id="menu-links">
-        <li><a href="index.html">Início</a></li>
-        <li><a href="posts.html">Posts</a></li> 
-        <li><a href="sobre-blog.html">Sobre o Blog</a></li>
-        <!-- <li><a href="cursos.html">Cursos</a></li>
-        <li><a href="guia.html">Guia</a></li> -->
-        <li><a href="quizzes.html">Quizzes</a></li>
-        <!-- <li><a href="comunidade.html">Comunidade</a></li> -->
-        <li><a href="desafios.html">Desafios</a></li>
-      </ul>
-    </div>
-  </nav>
-  
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container text-center">
-      <h2>Boas-vindas ao Kirabyte 🌸</h2>
-      <p>Um espaço para falar sobre dados, carreira e lifestyle tech.</p>
-    </div>
-  </section>
+  <main id="conteudo">
 
-  <!-- Seção: Posts em Destaque -->
-   <!-- Seção: Posts em Destaque -->
-<section id="destaques" class="blog-destaques">
-  <div class="container">
-    <h2>✨ Posts em Destaque</h2>
-    <div id="destaques-grid" class="destaques-grid"></div>
-  </div>
-</section>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">🌸 Blog de Engenharia de Dados</p>
+        <h1>Dados, <span class="grad">descomplicados</span>.<br>Um dia de cada vez.</h1>
+        <p class="hero-lead">Desafios de 30 dias, simulados de certificação e aprendizados reais da carreira em dados, com Databricks, Airflow, SQL e mais.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="desafios.html">Ver desafios <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a class="btn btn-ghost" href="posts.html">Explorar posts</a>
+        </div>
+        <dl class="stats">
+          <div><dt>Posts</dt><dd>68</dd></div>
+          <div><dt>Desafios</dt><dd>3</dd></div>
+          <div><dt>Questões de simulado</dt><dd>100+</dd></div>
+        </dl>
+      </div>
+    </section>
 
-
-
-<section class="blog-categorias">
-  <h2>Categorias</h2>
-  <div id="categorias-grid" class="categorias-grid"></div>
-</section>
-
+    
+    <section class="section container">
       
+      <div class="section-head">
+        <div>
+          <h2>✨ Em destaque</h2>
+          
+        </div>
+        
+      </div>
+      <div class="grid grid-3">
+      <article class="card" data-categorias="Carreira|Certificação|Databricks|Estudo" data-busca="como passei na certificação databricks: guia completo recentemente, compartilhei com vocês que fui aprovada no exame da databricks, e a pergunta que mais recebi foi: &quot;o que você estudou para passar?&quot;. para ajudar quem está nessa jornada, liberei o mapa da mina! carreira certificação databricks estudo">
+        <a class="card-link" href="posts/guia-certificacao-databricks.html">
+          <div class="card-media"><picture><source srcset="assets/images/certificacaodatabricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/certificacaodatabricks.jpeg" alt="" width="800" height="450" fetchpriority="high" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill">Carreira</span>
+              <time datetime="2026-01-22T12:00:00.000Z">22 de jan. de 2026</time>
+            </div>
+            <h3 class="card-title">🏆 Como passei na certificação Databricks: Guia Completo</h3>
+            <p class="card-excerpt">Recentemente, compartilhei com vocês que fui aprovada no exame da Databricks, e a pergunta que mais recebi foi: &quot;O que você estudou para passar?&quot;. Para ajudar quem está nessa jornada, liberei o mapa da mina!</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Conclusão|Lakehouse" data-busca="dia 30 de 30 - desafio de dados: versão databricks conclusão: 30 dias de imersão no lakehouse desafios engenharia de dados databricks conclusão lakehouse">
+        <a class="card-link" href="posts/databricks-dia30.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia30databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia30databricks.jpeg" alt="" width="800" height="1067" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 30</span>
+              <time datetime="2025-12-06T12:00:00.000Z">06 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 30 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Conclusão: 30 Dias de Imersão no Lakehouse</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Performance" data-busca="dia 7 de 30 - desafio de dados: versão databricks otimizando a leitura: optimize e zorder desafios engenharia de dados databricks performance">
+        <a class="card-link" href="posts/databricks-dia07.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia07databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia07databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 7</span>
+              <time datetime="2025-11-13T12:00:00.000Z">13 de nov. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 7 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Otimizando a Leitura: Optimize e ZORDER</p>
+          </div>
+        </a>
+      </article></div>
+    </section>
 
-  
-
-  <!-- Lista de posts -->
-  <main class="container posts" id="ultimos-posts">
-    <!-- <article class="post">
-      <h3><a href="post.html">🔥 Como usar o BranchPythonOperator no Airflow</a></h3>
-      <p class="meta">Publicado em 07/09/2025 | Categoria: Aprendizado</p>
-      <p>Um guia prático para dominar um dos operadores mais úteis do Airflow...</p>
-      <a href="post.html" class="btn">Ler mais</a>
-    </article>
-
-    <article class="post">
-      <h3><a href="post.html">☕ Dados & Café: aprendizados da semana</a></h3>
-      <p class="meta">Publicado em 01/09/2025 | Categoria: Lifestyle</p>
-      <p>O que café e engenharia de dados têm em comum? Mais do que você imagina...</p>
-      <a href="post.html" class="btn">Ler mais</a>
-    </article> -->
-  </main>
-
-  <section class="yt-videos container">
-    <h2>📺 Últimos vídeos no YouTube</h2>
-    <div id="yt-grid" class="yt-grid"></div>
-  
-    <!-- CTA para o canal -->
-    <div class="yt-cta">
-      <a href="https://www.youtube.com/@ericaignatios" target="_blank" class="btn-yt">
-        🔔 Inscreva-se no Canal
+    <section class="section section-tint">
+      <div class="container">
+        
+      <div class="section-head">
+        <div>
+          <h2>🔥 Desafios de 30 dias</h2>
+          <p class="muted">Um conceito por dia, com prática e reflexão.</p>
+        </div>
+        <a class="link-arrow" href="desafios.html">Ver todos <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+        <div class="grid grid-3">
+      <a class="card card-challenge" href="desafio-databricks.html">
+        <div class="card-media"><picture><source srcset="assets/images/databricks-banner.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/databricks-banner.png" alt="" width="1600" height="2385" loading="lazy" decoding="async" class=""></picture></div>
+        <div class="card-body">
+          <h3 class="card-title">🧱 30 Dias de Databricks</h3>
+          <p class="card-excerpt">Explorando a arquitetura Lakehouse, Spark, Delta Lake e Engenharia de Dados.</p>
+          <div class="challenge-mini">
+            <span class="bar"><span style="width:100%"></span></span>
+            <span class="muted">Concluído ✨</span>
+          </div>
+        </div>
       </a>
-    </div>
-  </section>
+      <a class="card card-challenge" href="desafio-airflow.html">
+        <div class="card-media"><picture><source srcset="assets/images/airflow-banner.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/airflow-banner.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async" class=""></picture></div>
+        <div class="card-body">
+          <h3 class="card-title">🌬️ 30 Dias de Airflow</h3>
+          <p class="card-excerpt">Série de 30 dias explorando operadores, DAGs e boas práticas no Apache Airflow.</p>
+          <div class="challenge-mini">
+            <span class="bar"><span style="width:100%"></span></span>
+            <span class="muted">Concluído ✨</span>
+          </div>
+        </div>
+      </a>
+      <a class="card card-challenge" href="desafio-sql.html">
+        <div class="card-media"><picture><source srcset="assets/images/sql-banner.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/sql-banner.jpg" alt="" width="1600" height="2388" loading="lazy" decoding="async" class=""></picture></div>
+        <div class="card-body">
+          <h3 class="card-title">🗄️ 30 Dias de SQL</h3>
+          <p class="card-excerpt">Revisando e dominando consultas e bancos de dados com SQL, do SELECT às window functions.</p>
+          <div class="challenge-mini">
+            <span class="bar"><span style="width:13%"></span></span>
+            <span class="muted">4 de 30 dias</span>
+          </div>
+        </div>
+      </a></div>
+      </div>
+    </section>
+
+    <section class="section container">
+      
+      <div class="section-head">
+        <div>
+          <h2>📝 Últimos posts</h2>
+          
+        </div>
+        <a class="link-arrow" href="posts.html">Ver todos <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="grid grid-3">
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|SQL" data-busca="dia 04 de 30 - desafio de dados: versão sql operadores lógicos: refinando a busca desafios engenharia de dados sql">
+        <a class="card-link" href="posts/sql-dia04.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/sql/dia04sql.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/sql/dia04sql.jpeg" alt="" width="800" height="1000" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">SQL · Dia 4</span>
+              <time datetime="2026-03-15T12:00:00.000Z">15 de mar. de 2026</time>
+            </div>
+            <h3 class="card-title">📅 Dia 04 de 30 - Desafio de Dados: Versão SQL</h3>
+            <p class="card-excerpt">Operadores Lógicos: Refinando a Busca</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|SQL" data-busca="dia 03 de 30 - desafio de dados: versão sql order by &amp; limit: organizando os resultados desafios engenharia de dados sql">
+        <a class="card-link" href="posts/sql-dia03.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/sql/dia03sql.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/sql/dia03sql.jpeg" alt="" width="800" height="1000" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">SQL · Dia 3</span>
+              <time datetime="2026-03-14T12:00:00.000Z">14 de mar. de 2026</time>
+            </div>
+            <h3 class="card-title">📅 Dia 03 de 30 - Desafio de Dados: Versão SQL</h3>
+            <p class="card-excerpt">ORDER BY &amp; LIMIT: Organizando os Resultados</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|SQL" data-busca="dia 02 de 30 - desafio de dados: versão sql where: trazendo apenas o necessário desafios engenharia de dados sql">
+        <a class="card-link" href="posts/sql-dia02.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/sql/dia02sql.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/sql/dia02sql.jpeg" alt="" width="800" height="1000" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">SQL · Dia 2</span>
+              <time datetime="2026-03-13T12:00:00.000Z">13 de mar. de 2026</time>
+            </div>
+            <h3 class="card-title">📅 Dia 02 de 30 - Desafio de Dados: Versão SQL</h3>
+            <p class="card-excerpt">WHERE: Trazendo Apenas o Necessário</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|SQL" data-busca="dia 01 de 30 - desafio de dados: versão sql select e from: o ponto de partida desafios engenharia de dados sql">
+        <a class="card-link" href="posts/sql-dia01.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/sql/dia01sql.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/sql/dia01sql.jpeg" alt="" width="1080" height="1350" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">SQL · Dia 1</span>
+              <time datetime="2026-03-12T12:00:00.000Z">12 de mar. de 2026</time>
+            </div>
+            <h3 class="card-title">📅 Dia 01 de 30 - Desafio de Dados: Versão SQL</h3>
+            <p class="card-excerpt">SELECT e FROM: O Ponto de Partida</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|Delta Lake|Revisão" data-busca="dia 29 de 30 - desafio de dados: versão databricks revisão focada iii: otimização e controle do delta lake desafios engenharia de dados databricks delta lake revisão">
+        <a class="card-link" href="posts/databricks-dia29.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia29databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia29databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 29</span>
+              <time datetime="2025-12-05T12:00:00.000Z">05 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 29 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Revisão Focada III: Otimização e Controle do Delta Lake</p>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-categorias="Desafios|Engenharia de Dados|Databricks|DLT|Revisão" data-busca="dia 28 de 30 - desafio de dados: versão databricks revisão focada ii: dlt e produção desafios engenharia de dados databricks dlt revisão">
+        <a class="card-link" href="posts/databricks-dia28.html">
+          <div class="card-media"><picture><source srcset="assets/images/desafios/databricks/dia28databricks.webp" type="image/webp" sizes="(min-width: 900px) 360px, 100vw"><img src="assets/images/desafios/databricks/dia28databricks.jpeg" alt="" width="800" height="1066" loading="lazy" decoding="async" class=""></picture></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="pill pill-strong">Databricks · Dia 28</span>
+              <time datetime="2025-12-04T12:00:00.000Z">04 de dez. de 2025</time>
+            </div>
+            <h3 class="card-title">📅 Dia 28 de 30 - Desafio de Dados: Versão Databricks</h3>
+            <p class="card-excerpt">Revisão Focada II: DLT e Produção</p>
+          </div>
+        </a>
+      </article></div>
+    </section>
+
+    <section class="section container">
+      <a class="cta-banner" href="quizzes.html">
+        <div>
+          <p class="eyebrow">🧠 Simulados gratuitos</p>
+          <h2>Está estudando para certificação?</h2>
+          <p>Teste seus conhecimentos em Databricks e Airflow com questões comentadas.</p>
+        </div>
+        <span class="btn btn-light">Fazer um quiz <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </section>
+
+    
+    <section class="section container">
+      
+      <div class="section-head">
+        <div>
+          <h2>📺 No YouTube</h2>
+          
+        </div>
+        <a class="link-arrow" href="https://www.youtube.com/@ericaignatios">Ver canal <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="grid grid-3">
+        
+        <a class="card video-card" href="https://www.youtube.com/watch?v=9FdANGUp7tg" target="_blank" rel="noopener" data-outbound="youtube">
+          <div class="card-media video-media"><img src="https://i.ytimg.com/vi/9FdANGUp7tg/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><h3 class="card-title">DP-750 e DP-900: guias GRÁTIS no Notion pra estudar certificação Microsoft de dados  </h3><p class="muted"><time datetime="2026-10-18T19:55:07+00:00">18 de out. de 2026</time></p></div>
+        </a>
+        <a class="card video-card" href="https://www.youtube.com/watch?v=z1RxOiCm-Ek" target="_blank" rel="noopener" data-outbound="youtube">
+          <div class="card-media video-media"><img src="https://i.ytimg.com/vi/z1RxOiCm-Ek/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><h3 class="card-title">MICROSOFT DP-750: Minha estratégia para ser aprovada na certificação! 👩‍💻✨</h3><p class="muted"><time datetime="2026-10-07T19:23:41+00:00">07 de out. de 2026</time></p></div>
+        </a>
+        <a class="card video-card" href="https://www.youtube.com/watch?v=pMI_VTRoqG0" target="_blank" rel="noopener" data-outbound="youtube">
+          <div class="card-media video-media"><img src="https://i.ytimg.com/vi/pMI_VTRoqG0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><h3 class="card-title">Me tornei Embaixadora Estudantil do Google! 👩🏻‍💻✨📖 Engenharia de Dados | 22 🌸</h3><p class="muted"><time datetime="2026-09-07T11:44:25+00:00">07 de set. de 2026</time></p></div>
+        </a>
+        <a class="card video-card" href="https://www.youtube.com/watch?v=v-OSM2Tp1cs" target="_blank" rel="noopener" data-outbound="youtube">
+          <div class="card-media video-media"><img src="https://i.ytimg.com/vi/v-OSM2Tp1cs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><h3 class="card-title">✨💻 #evolução</h3><p class="muted"><time datetime="2026-09-03T00:38:10+00:00">03 de set. de 2026</time></p></div>
+        </a>
+        <a class="card video-card" href="https://www.youtube.com/watch?v=29KfS4NBWk0" target="_blank" rel="noopener" data-outbound="youtube">
+          <div class="card-media video-media"><img src="https://i.ytimg.com/vi/29KfS4NBWk0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><h3 class="card-title">Testei minha prática e passei na certificação Databricks! + Minha Nova Pós 📚💜 | Vlog 21🌸</h3><p class="muted"><time datetime="2026-07-18T19:57:51+00:00">18 de jul. de 2026</time></p></div>
+        </a>
+        <a class="card video-card" href="https://www.youtube.com/watch?v=rE2J54X9gSc" target="_blank" rel="noopener" data-outbound="youtube">
+          <div class="card-media video-media"><img src="https://i.ytimg.com/vi/rE2J54X9gSc/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play" aria-hidden="true">▶</span></div>
+          <div class="card-body"><h3 class="card-title">no regrets #dados #databricks #dataengineering</h3><p class="muted"><time datetime="2026-06-22T16:49:54+00:00">22 de jun. de 2026</time></p></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="about-teaser">
+        <span class="author-avatar author-avatar-lg" aria-hidden="true">🌸</span>
+        <div>
+          <h2>Sobre o Kirabyte</h2>
+          <p>O Kirabyte nasceu como um espaço para praticar front-end e virou um lugar para <strong>descomplicar dados</strong> e mostrar minha jornada na Engenharia de Dados.</p>
+          <a class="link-arrow" href="sobre-blog.html">Saiba mais <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
   
-  <section id="sobre-blog" class="sobre-blog">
-    <div class="container">
-      <h2>Sobre o Blog</h2>
-      <p>
-        O <strong>Kirabyte</strong> nasceu no início como um espaço para praticar front-end e compartilhar pequenos aprendizados. 
-        Com o tempo, se transformou em um lugar para <strong>descomplicar dados</strong> e mostrar minha jornada na Engenharia de Dados.
-      </p>
-      <div class="saiba-mais">
-        <a href="sobre-blog.html" class="btn-saiba-mais">Saiba Mais</a>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🌸</span><span class="brand-name">Kirabyte</span></a>
+        <p class="footer-about">Engenharia de Dados descomplicada: desafios de 30 dias, tutoriais, simulados e carreira em tech.</p>
+        <div class="social"><a href="https://www.youtube.com/@ericaignatios" target="_blank" rel="noopener" aria-label="YouTube" data-outbound="youtube"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.2C0 8.07 0 12 0 12s0 3.93.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14c.5-1.87.5-5.8.5-5.8s0-3.93-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></a><a href="https://github.com/ericaabrantes" target="_blank" rel="noopener" aria-label="GitHub" data-outbound="github"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="feed.xml" aria-label="Feed RSS"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a></div>
+      </div>
+      <div>
+        <h2 class="footer-title">Navegação</h2>
+        <ul class="footer-links"><li><a href="index.html">Início</a></li><li><a href="posts.html">Posts</a></li><li><a href="desafios.html">Desafios</a></li><li><a href="quizzes.html">Quizzes</a></li><li><a href="sobre-blog.html">Sobre</a></li></ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Desafios</h2>
+        <ul class="footer-links"><li><a href="desafio-databricks.html">30 Dias de Databricks</a></li><li><a href="desafio-airflow.html">30 Dias de Airflow</a></li><li><a href="desafio-sql.html">30 Dias de SQL</a></li></ul>
       </div>
     </div>
-  </section>
- <!-- Cursos Recomendados -->
-<!-- <section id="cursos">
-    <div class="container text-center">
-      <h2>📚 Recursos Recomendados</h2>
-      <p>Alguns cursos e materiais que me ajudaram na jornada de dados.</p>
-  
-      <div class="cursos-grid">
-        <div class="curso-card">
-          <img src="assets/cursos/udemy.png" alt="Udemy" />
-          <h3>Python para Data Engineering</h3>
-          <p>Curso introdutório que me ajudou a consolidar Python no contexto de dados.</p>
-          <a href="https://udemy.com" target="_blank">Ver Curso</a>
-        </div>
-  
-        <div class="curso-card">
-          <img src="assets/cursos/databricks.png" alt="Databricks" />
-          <h3>Databricks Lakehouse Fundamentals</h3>
-          <p>Certificação oficial que explica os conceitos do Lakehouse.</p>
-          <a href="https://academy.databricks.com" target="_blank">Ver Curso</a>
-        </div>
-  
-        <div class="curso-card">
-          <img src="assets/cursos/astronomer.png" alt="Astronomer" />
-          <h3>Airflow Fundamentals</h3>
-          <p>Base sólida em orquestração de dados com Apache Airflow.</p>
-          <a href="https://academy.astronomer.io" target="_blank">Ver Curso</a>
-        </div>
-      </div>
-  
-      <div class="btn-ver-mais">
-        <a href="cursos.html">Ver Todos os Recursos</a>
-      </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Kirabyte · Criado por <a href="https://www.ericaignatios.com.br" target="_blank" rel="noopener">Érica Abrantes Ignatios</a> 🌸</p>
+      <button type="button" class="link-btn" id="cookie-prefs">Preferências de cookies</button>
     </div>
-  </section> -->
-<!-- Hall da Comunidade -->
-<!-- <section id="comunidade" class="comunidade-teaser">
-    <div class="container text-center">
-      <h2>🌟 Hall da Comunidade</h2>
-      <p>Mensagens, prints e interações que tornam essa jornada ainda mais especial.</p>
-  
-      <div class="comunidade-grid">
-        <div class="comunidade-card">
-          <img src="assets/comunidade/comentario1.jpg" alt="Comentário da comunidade">
-          <span>Comentário no LinkedIn</span>
-        </div>
-        <div class="comunidade-card">
-          <img src="assets/comunidade/comentario2.jpg" alt="Mensagem da comunidade">
-          <span>Mensagem de incentivo</span>
-        </div>
-        <div class="comunidade-card">
-          <img src="assets/comunidade/comentario3.jpg" alt="Print de interação">
-          <span>Interação no desafio</span>
-        </div>
-      </div>
-  
-      <a href="comunidade.html" class="saiba-mais">Ver mais</a>
-    </div>
-  </section> -->
-<!-- Guia para Iniciantes -->
-<!-- <section id="guia" class="guia-teaser">
-    <div class="container text-center">
-      <h2>📖 Guia para Iniciantes em Dados</h2>
-      <p>
-        Começando agora na área de dados? Preparei um guia simples para te orientar nos primeiros passos!
-      </p>
-  
-      <div class="guia-pontos">
-        <div class="ponto">
-          <i class="bi bi-laptop"></i>
-          <h3>Fundamentos</h3>
-          <p>Bancos de dados, SQL, lógica de programação.</p>
-        </div>
-        <div class="ponto">
-          <i class="bi bi-diagram-3"></i>
-          <h3>Engenharia de Dados</h3>
-          <p>Pipelines, ETL/ELT e ferramentas do mercado.</p>
-        </div>
-        <div class="ponto">
-          <i class="bi bi-lightbulb"></i>
-          <h3>Boas Práticas</h3>
-          <p>Versionamento, testes, documentação.</p>
-        </div>
-      </div>
-  
-      <a href="guia.html" class="saiba-mais">Ver Guia Completo</a>
-    </div>
-  </section> -->
-       
-  <!-- <section id="timeline">
-    <div class="container">
-      <h2>📌 Linha do Tempo</h2>
-      <ul class="timeline-list" id="timeline-list">
-        <!-- Carregado via JS -->
-      <!-- </ul>
-    </div>
-  </section> --> 
-  <!-- Newsletter -->
-<!-- <section id="newsletter" class="newsletter-teaser">
-    <div class="container text-center">
-      <h2>📩 Receba novidades do Kirabyte</h2>
-      <p>Quer acompanhar novos posts, tutoriais e dicas de dados? Cadastre seu email.</p>
-      <form class="newsletter-form">
-        <input type="email" placeholder="Seu melhor email" required>
-        <button type="submit">Quero receber</button>
-      </form>
-      <a href="newsletter.html" class="saiba-mais">Saiba mais</a>
-    </div>
-  </section> -->
-  
-  <!-- Footer -->
-  <footer>
-    <p>© 2025 Kirabyte Blog | Criado por Érica Abrantes Ignatios 🌸</p>
-    <p>Visite também: <a href="https://www.ericaignatios.com.br" target="_blank">www.ericaignatios.com.br</a></p>
   </footer>
   
-  <script src="js/script.js"></script>
-  <script src="js/youtube.js"></script>
-  <script src="js/categorias-index.js"></script>
-
-  <!-- Bootstrap JS (depende do Popper) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+  <div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Consentimento de cookies" hidden>
+    <p>Usamos cookies de análise (Google Analytics) para entender quais conteúdos ajudam mais. Você escolhe. 🍪
+      <a href="privacidade.html">Saiba mais</a></p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-ghost" data-consent="denied">Recusar</button>
+      <button type="button" class="btn btn-primary" data-consent="granted">Aceitar</button>
+    </div>
+  </div>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
