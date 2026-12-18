@@ -1,0 +1,101 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/cursos.html",
+      "destination": "https://www.ericaignatios.com.br/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/comunidade.html",
+      "destination": "https://www.ericaignatios.com.br/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/newsletter.html",
+      "destination": "https://www.ericaignatios.com.br/blog/",
+      "permanent": false
+    },
+    {
+      "source": "/timeline.html",
+      "destination": "https://www.ericaignatios.com.br/blog/posts",
+      "permanent": true
+    },
+    {
+      "source": "/posts/post1.html",
+      "destination": "https://www.ericaignatios.com.br/blog/posts",
+      "permanent": true
+    },
+    {
+      "source": "/posts/post2.html",
+      "destination": "https://www.ericaignatios.com.br/blog/posts",
+      "permanent": true
+    },
+    {
+      "source": "/posts/post-teste.html",
+      "destination": "https://www.ericaignatios.com.br/blog/posts",
+      "permanent": true
+    },
+    {
+      "source": "/posts/teste.html",
+      "destination": "https://www.ericaignatios.com.br/blog/posts",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "https://www.ericaignatios.com.br/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://www.ericaignatios.com.br/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "https://www.ericaignatios.com.br/blog/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/posts.json",
+      "destination": "https://www.ericaignatios.com.br/blog/posts.json",
+      "permanent": true
+    },
+    {
+      "source": "/posts/:slug.html",
+      "destination": "https://www.ericaignatios.com.br/blog/posts/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/:page.html",
+      "destination": "https://www.ericaignatios.com.br/blog/:page",
+      "permanent": true
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://www.ericaignatios.com.br/blog/assets/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/css/:path*",
+      "destination": "https://www.ericaignatios.com.br/blog/css/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/js/:path*",
+      "destination": "https://www.ericaignatios.com.br/blog/js/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}
